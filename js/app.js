@@ -432,6 +432,27 @@
       fragment.appendChild(tr);
     }
     tbody.appendChild(fragment);
+    fitCalendar();
+  }
+
+  /* Size the day buttons to the exact height left in the grid. This is done
+   * in JS because old iOS 9 Safari cannot resolve percentage heights inside
+   * flexbox children, which otherwise leaves a gap under the last row. */
+  function fitCalendar() {
+    var wrap = els.calTable.parentNode;
+    var head = els.calTable.tHead;
+    var days = els.calBody.getElementsByTagName('button');
+    if (!wrap || !days.length) {
+      return;
+    }
+    var avail = wrap.clientHeight - (head ? head.offsetHeight : 0);
+    if (avail <= 0) {
+      return;
+    }
+    var h = (avail / 6).toFixed(3) + 'px';
+    for (var i = 0; i < days.length; i++) {
+      days[i].style.height = h;
+    }
   }
 
   function renderDayPanel() {
@@ -983,6 +1004,8 @@
     }, false);
 
     document.addEventListener('keydown', onDocumentKeyDown, false);
+    window.addEventListener('resize', fitCalendar, false);
+    window.addEventListener('orientationchange', fitCalendar, false);
     window.addEventListener('pageshow', function () {
       refreshToday();
     }, false);
