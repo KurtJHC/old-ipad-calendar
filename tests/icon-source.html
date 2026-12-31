@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<style>
+  html, body { margin: 0; padding: 0; width: 1024px; height: 1024px; overflow: hidden; }
+  body {
+    background: #1d5c4b;
+    font-family: Georgia, "Times New Roman", serif;
+    position: relative;
+  }
+  .glow {
+    position: absolute;
+    width: 760px;
+    height: 760px;
+    left: 132px;
+    top: 112px;
+    border-radius: 50%;
+    background: #246a57;
+  }
+  .page {
+    position: absolute;
+    left: 182px;
+    top: 170px;
+    width: 660px;
+    height: 690px;
+    border-radius: 78px;
+    background: #fffdf8;
+    box-shadow: 0 26px 0 rgba(10, 40, 32, 0.28);
+    overflow: hidden;
+  }
+  .band {
+    height: 164px;
+    background: #b34a3b;
+  }
+  .ring {
+    position: absolute;
+    top: 130px;
+    width: 46px;
+    height: 104px;
+    border-radius: 23px;
+    background: #f0e4c8;
+    box-shadow: inset 0 4px 0 rgba(0, 0, 0, 0.12);
+  }
+  .ring.left { left: 308px; }
+  .ring.right { left: 670px; }
+  .num {
+    position: absolute;
+    top: 252px;
+    left: 0;
+    width: 660px;
+    text-align: center;
+    color: #1f241f;
+    font-size: 360px;
+    font-weight: 700;
+    line-height: 1;
+    letter-spacing: -14px;
+  }
+  .rule {
+    position: absolute;
+    left: 250px;
+    top: 648px;
+    width: 160px;
+    height: 10px;
+    border-radius: 5px;
+    background: #d8cfbd;
+  }
+  .dot {
+    position: absolute;
+    left: 472px;
+    top: 648px;
+    width: 64px;
+    height: 10px;
+    border-radius: 5px;
+    background: #d7b76e;
+  }
+</style>
+</head>
+<body>
+  <div class="glow"></div>
+  <div class="page">
+    <div class="band"></div>
+    <div class="num">31</div>
+    <div class="rule"></div>
+    <div class="dot"></div>
+  </div>
+  <div class="ring left"></div>
+  <div class="ring right"></div>
+</body>
+</html>

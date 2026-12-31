@@ -1,0 +1,6 @@
+# Test artifacts
+tests/*.png
+tests/*.log
+tests/*.pid
+tests/icon-master.png
+.DS_Store

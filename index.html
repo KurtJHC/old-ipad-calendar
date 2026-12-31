@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en-AU" manifest="calendar.appcache">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Calendar — NSW holidays, school holidays &amp; lunar dates</title>
+  <meta name="description" content="A calm, offline calendar for NSW public holidays, school holidays and Chinese lunar dates. Works on old iPad and old Safari.">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="Calendar">
+  <meta name="format-detection" content="telephone=no">
+  <meta name="theme-color" content="#1d5c4b">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" sizes="180x180" href="icons/icon-180.png">
+  <link rel="apple-touch-icon" sizes="152x152" href="icons/icon-152.png">
+  <link rel="apple-touch-icon" sizes="120x120" href="icons/icon-120.png">
+  <link rel="apple-touch-icon" sizes="76x76" href="icons/icon-76.png">
+  <link rel="apple-touch-icon" sizes="60x60" href="icons/icon-60.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="icons/favicon-16.png">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="app" id="app">
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">
+          <span class="bm-top" id="brandMonth">DEC</span>
+          <span class="bm-day" id="brandDay">31</span>
+        </span>
+        <div class="brand-text">
+          <h1>Calendar</h1>
+          <p>NSW holidays · school holidays · lunar dates</p>
+        </div>
+      </div>
+      <div class="top-actions">
+        <button type="button" class="btn btn-primary" id="addEventBtn"><span class="btn-plus" aria-hidden="true">+</span> Add event</button>
+      </div>
+    </header>
+
+    <main class="layout">
+      <section class="card main-card" aria-label="Day details, events and month calendar">
+        <div class="today-block">
+          <section class="today-panel" aria-labelledby="selectedDayHeading">
+            <p class="eyebrow" id="dayEyebrow">Today</p>
+            <h2 class="selected-heading" id="selectedDayHeading">
+              <span class="selected-num" id="selNum">31</span>
+              <span class="selected-meta">
+                <span class="selected-weekday" id="selWeekday">Thursday</span>
+                <span class="selected-monthyear" id="selMonthYear">December 2026</span>
+              </span>
+            </h2>
+            <p class="lunar-detail">
+              <span class="lunar-cn" id="selLunarCn">冬月廿三</span>
+              <span class="lunar-en" id="selLunarEn">Lunar 23rd day of the 11th month · Year of the Horse</span>
+            </p>
+            <div class="tags" id="selTags"></div>
+          </section>
+
+          <section class="events-panel" aria-labelledby="eventsTitle">
+            <div class="events-head">
+              <h3 class="section-title" id="eventsTitle">Events</h3>
+              <button type="button" class="link-btn add-link" id="addForDayBtn"><span aria-hidden="true">+</span> Add</button>
+            </div>
+            <ul class="event-list" id="dayEvents"></ul>
+          </section>
+        </div>
+
+        <section class="calendar-section" id="calendarPanel" aria-label="Month calendar">
+          <div class="cal-toolbar">
+            <button type="button" class="nav-btn" id="prevBtn" aria-label="Previous month"><span class="chev chev-left" aria-hidden="true"></span></button>
+            <h2 class="month-title" id="monthTitle" aria-live="polite"><span id="monthName">December</span> <span class="year" id="yearName">2026</span></h2>
+            <button type="button" class="nav-btn" id="nextBtn" aria-label="Next month"><span class="chev chev-right" aria-hidden="true"></span></button>
+            <span class="toolbar-spacer"></span>
+            <button type="button" class="btn btn-small btn-ghost" id="todayBtn">Today</button>
+          </div>
+
+          <div class="legend" aria-label="Legend">
+            <span class="legend-item"><i class="swatch swatch-public" aria-hidden="true"></i>Public holiday</span>
+            <span class="legend-item"><i class="swatch swatch-school" aria-hidden="true"></i>School holidays</span>
+            <span class="legend-item"><i class="swatch swatch-lunar" aria-hidden="true"></i>Lunar festival</span>
+            <span class="legend-item"><i class="swatch swatch-event" aria-hidden="true"></i>Your event</span>
+          </div>
+
+          <div class="cal-wrap">
+            <table class="cal" id="calTable" aria-label="Month calendar">
+              <thead>
+                <tr>
+                  <th scope="col">Mon</th>
+                  <th scope="col">Tue</th>
+                  <th scope="col">Wed</th>
+                  <th scope="col">Thu</th>
+                  <th scope="col">Fri</th>
+                  <th scope="col">Sat</th>
+                  <th scope="col">Sun</th>
+                </tr>
+              </thead>
+              <tbody id="calBody"></tbody>
+            </table>
+          </div>
+
+          <p class="cal-note">NSW public holidays 2027–2028 (2028 calculated from the Act) · School holidays (Eastern) 2027–2028 · Lunar dates 1900–2100</p>
+        </section>
+
+        <div class="agenda-block">
+          <section class="agenda-panel" aria-labelledby="monthListTitle">
+            <h3 class="section-title" id="monthListTitle">This month</h3>
+            <ul class="agenda-list" id="monthList"></ul>
+          </section>
+
+          <section class="agenda-panel" aria-labelledby="upcomingTitle">
+            <h3 class="section-title" id="upcomingTitle">Coming up</h3>
+            <ul class="agenda-list" id="upcomingList"></ul>
+          </section>
+        </div>
+
+        <footer class="block-foot">
+          <span class="offline-status is-saving" id="offlineStatus">Saving for offline use…</span>
+          <button type="button" class="link-btn" id="aboutBtn">About &amp; data</button>
+        </footer>
+      </section>
+    </main>
+  </div>
+
+  <!-- Add / edit event -->
+  <div class="modal-backdrop" id="eventModal" aria-hidden="true">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="eventModalTitle">
+      <div class="modal-head">
+        <h2 id="eventModalTitle">Add event</h2>
+        <button type="button" class="close-btn" id="eventModalClose" aria-label="Close">×</button>
+      </div>
+      <form id="eventForm" novalidate>
+        <label class="field-label" for="eventTitle">Title</label>
+        <input class="field-input" type="text" id="eventTitle" maxlength="80" placeholder="e.g. Dentist appointment" autocomplete="off">
+
+        <label class="field-label" for="eventDate">Date</label>
+        <input class="field-input" type="date" id="eventDate">
+        <p class="field-hint" id="dateHint">Use YYYY-MM-DD.</p>
+
+        <label class="field-label" for="eventNote">Note <span class="label-optional">optional</span></label>
+        <input class="field-input" type="text" id="eventNote" maxlength="160" placeholder="Anything to remember" autocomplete="off">
+
+        <p class="form-error" id="formError" role="alert"></p>
+
+        <div class="modal-actions">
+          <button type="button" class="btn btn-danger" id="deleteEventBtn">Delete</button>
+          <span class="spacer"></span>
+          <button type="button" class="btn btn-ghost" id="cancelEventBtn">Cancel</button>
+          <button type="submit" class="btn btn-primary" id="saveEventBtn">Save event</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- About / data sources / install help -->
+  <div class="modal-backdrop" id="aboutModal" aria-hidden="true">
+    <div class="modal modal-about" role="dialog" aria-modal="true" aria-labelledby="aboutTitle">
+      <div class="modal-head">
+        <h2 id="aboutTitle">About &amp; data</h2>
+        <button type="button" class="close-btn" id="aboutCloseX" aria-label="Close">×</button>
+      </div>
+      <div class="about-body">
+        <h4>Holidays in this calendar</h4>
+        <p><strong>NSW public holidays: 2027–2028.</strong> The 2027 dates are the official list at <a href="https://www.nsw.gov.au/about-nsw/public-holidays" target="_blank" rel="noopener">nsw.gov.au/about-nsw/public-holidays</a> (checked 31 December 2026). The NSW Government had not yet published 2028 statewide holidays, so the <strong>2028 dates are calculated</strong> from the standard rules in the Public Holidays Act 2010 (NSW): New Year’s Day on Saturday 1 January adds Monday 3 January; Easter is 14–17 April; Anzac Day is Tuesday 25 April with no substitute day; King’s Birthday is Monday 12 June; Labour Day is Monday 2 October; Christmas Day and Boxing Day fall on Monday 25 and Tuesday 26 December. Re-check when the 2028 list is published. The August Bank Holiday is not a declared public holiday, and local or regional holidays are not included.</p>
+        <p><strong>NSW school holidays: Eastern division, 2027–2028 school years</strong>, including the summer boundary ranges (18 December 2026 – 27 January 2027 and 22 December 2028 – 25 January 2029) so those months are complete. Sources: <a href="https://www.nsw.gov.au/about-nsw/school-holidays" target="_blank" rel="noopener">nsw.gov.au/about-nsw/school-holidays</a> and the Department of Education’s <a href="https://education.nsw.gov.au/schooling/calendars/future-and-past-nsw-term-and-vacation-dates" target="_blank" rel="noopener">future term and holiday dates</a> (checked 31 December 2026). The Eastern division covers Sydney, Newcastle, Wollongong and most of NSW; Western division summer dates differ. For 2028, term boundaries and holidays are official; individual student attendance days had not yet been published.</p>
+        <p><strong>Chinese lunar calendar: 1900–2100.</strong> Each day shows its lunar date. Chinese New Year, Lantern Festival, Qingming, Dragon Boat Festival, Qixi, Mid-Autumn Festival, Double Ninth Festival, Laba Festival and Lunar New Year’s Eve are marked. Qingming dates are listed for 2027–2028.</p>
+
+        <h4>Your events</h4>
+        <p>Events are saved only on this device, in this browser’s <code>localStorage</code>. Nothing is uploaded, and there are no accounts, ads or trackers. Clearing website data or removing the Home Screen app deletes its events.</p>
+
+        <h4>Use it as an app on an old iPad</h4>
+        <ol>
+          <li>Open this page in Safari while online. Wait until the bottom of the page says <em>Available offline</em>.</li>
+          <li>Tap <strong>Share</strong>, then <strong>Add to Home Screen</strong>.</li>
+          <li>Open the new <strong>Calendar</strong> icon once while online so the app saves its own offline copy.</li>
+          <li>Add events from the Home Screen app. On iPad, Safari and the Home Screen app keep separate event lists, so pick the icon for day-to-day use.</li>
+        </ol>
+        <p class="about-small">iOS 9.3.5 has no service workers, so this page also includes an AppCache manifest for offline use on old Safari. Newer browsers use a service worker instead. Updates appear on the next visit; if an update is ready, a <em>Reload</em> button appears.</p>
+      </div>
+      <div class="modal-actions">
+        <span class="spacer"></span>
+        <button type="button" class="btn btn-primary" id="aboutCloseBtn">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="update-banner" id="updateBanner" role="status">
+    <span>Update ready</span>
+    <button type="button" class="update-btn" id="updateBtn">Reload</button>
+  </div>
+
+  <div id="srStatus" class="sr-only" aria-live="polite"></div>
+
+  <noscript>
+    <div class="noscript">This calendar needs JavaScript to show lunar dates and save events. Please turn JavaScript on in Safari settings.</div>
+  </noscript>
+
+  <script src="js/data.js"></script>
+  <script src="js/lunar.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
