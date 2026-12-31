@@ -330,8 +330,8 @@ a {
 }
 
 .swatch-school {
-  background: #f8ecd2;
-  border: 1px solid #e6cfa0;
+  background: #fbe3ab;
+  border: 1px solid #d7a33f;
 }
 
 .swatch-lunar {
@@ -419,7 +419,7 @@ a {
 }
 
 .day.is-school {
-  background: #fcf5e6;
+  background: #fce6b6;
 }
 
 .day.is-public {
@@ -1021,7 +1021,7 @@ a {
   }
 
   .day.is-school:hover {
-    background: #f8eed8;
+    background: #f7dc9d;
   }
 
   .day.is-public:hover {

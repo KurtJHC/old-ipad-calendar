@@ -1,7 +1,7 @@
 CACHE MANIFEST
 # NSW Calendar offline cache for iOS 9.3.5 Safari (AppCache).
 # Bump the version comment below whenever any static asset changes.
-# VERSION: 5
+# VERSION: 6
 
 CACHE:
 index.html
