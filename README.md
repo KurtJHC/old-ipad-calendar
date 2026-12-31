@@ -25,15 +25,16 @@ A calm, low-power calendar web app for an old iPad stuck on **iOS 9.3.5 (Safari 
 The page is a single main block rather than a calendar-plus-sidebar layout:
 
 ```
-┌──────────────────────────────────────────────────────┐
-│  TODAY / selected day details  │  Events  [+ Add]    │
-├──────────────────────────────────────────────────────┤
-│  ‹  Month Year  ›                              Today │
-│  Month grid (Mon–Sun, 6 rows)                        │
-└──────────────────────────────────────────────────────┘
+┌──────────────┬───────────────────────────────────────┐
+│  TODAY       │  ‹  Month Year  ›               Today │
+│  31          │  Month grid (Mon–Sun, 6 rows)         │
+│  December    │                                       │
+│  EVENTS  [+Add]                                      │
+│  event list  │                                       │
+└──────────────┴───────────────────────────────────────┘
 ```
 
-On wide screens the day details and events sit side by side, with the month grid below. At 900px and narrower everything stacks vertically.
+On wide screens the day details and events form a compact vertical column on the left, and the month grid takes all remaining width. At 900px and narrower everything stacks vertically.
 
 ## Holiday data
 

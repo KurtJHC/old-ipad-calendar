@@ -497,7 +497,7 @@
     var list = eventsOn(key);
     var i;
     if (!list.length) {
-      els.dayEvents.appendChild(createEl('li', 'empty', 'No events yet. Tap “+ Add” to put something on this day.'));
+      els.dayEvents.appendChild(createEl('li', 'empty', 'No events yet.'));
       return;
     }
     for (i = 0; i < list.length; i++) {
