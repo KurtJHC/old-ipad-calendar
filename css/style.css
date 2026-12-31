@@ -110,11 +110,11 @@ a {
 }
 
 .btn-small {
-  height: 38px;
-  padding: 0 14px;
-  border-radius: 9px;
-  font-size: 13px;
-  line-height: 36px;
+  height: 30px;
+  padding: 0 11px;
+  border-radius: 8px;
+  font-size: 12px;
+  line-height: 28px;
 }
 
 .btn-danger {
@@ -227,18 +227,18 @@ a {
   -webkit-box-align: center;
   -webkit-align-items: center;
   align-items: center;
-  min-height: 40px;
-  padding: 2px 2px 0;
+  min-height: 30px;
+  padding: 0 2px;
 }
 
 .nav-btn {
   position: relative;
   display: block;
   -webkit-box-flex: 0;
-  -webkit-flex: 0 0 34px;
-  flex: 0 0 34px;
-  width: 34px;
-  height: 34px;
+  -webkit-flex: 0 0 26px;
+  flex: 0 0 26px;
+  width: 26px;
+  height: 26px;
   margin: 0;
   padding: 0;
   -webkit-appearance: none;
@@ -258,30 +258,30 @@ a {
   top: 50%;
   left: 50%;
   display: block;
-  width: 9px;
-  height: 9px;
-  margin-top: -5px;
-  border-left: 2px solid #2d3a33;
-  border-bottom: 2px solid #2d3a33;
+  width: 7px;
+  height: 7px;
+  margin-top: -4px;
+  border-left: 1.5px solid #2d3a33;
+  border-bottom: 1.5px solid #2d3a33;
 }
 
 .chev-left {
-  margin-left: -3px;
+  margin-left: -2px;
   -webkit-transform: rotate(45deg);
   transform: rotate(45deg);
 }
 
 .chev-right {
-  margin-left: -7px;
+  margin-left: -5px;
   -webkit-transform: rotate(-135deg);
   transform: rotate(-135deg);
 }
 
 .month-title {
-  margin: 0 10px;
+  margin: 0 7px;
   color: #20231f;
   font-family: Georgia, "Times New Roman", "Songti SC", serif;
-  font-size: 23px;
+  font-size: 19px;
   font-weight: 400;
   line-height: 1.1;
   letter-spacing: -0.015em;
@@ -299,7 +299,7 @@ a {
 }
 
 .legend {
-  margin: 5px 2px 6px;
+  margin: 4px 2px 5px;
   color: #7a756a;
   font-size: 10px;
   line-height: 1.3;
@@ -1095,28 +1095,23 @@ a {
     padding: 8px 8px 8px;
   }
 
-  .cal-toolbar {
-    min-height: 42px;
-    padding: 2px 2px 0;
-  }
-
   .nav-btn {
-    -webkit-flex-basis: 36px;
-    flex-basis: 36px;
-    width: 36px;
-    height: 36px;
+    -webkit-flex-basis: 28px;
+    flex-basis: 28px;
+    width: 28px;
+    height: 28px;
   }
 
   .month-title {
-    margin: 0 7px;
-    font-size: 22px;
+    margin: 0 6px;
+    font-size: 18px;
   }
 
   .btn-small {
-    height: 34px;
-    padding: 0 11px;
-    font-size: 12px;
-    line-height: 32px;
+    height: 28px;
+    padding: 0 10px;
+    font-size: 11.5px;
+    line-height: 26px;
   }
 
   .legend {
@@ -1184,20 +1179,20 @@ a {
 @media (max-width: 380px) {
   .month-title {
     margin: 0 5px;
-    font-size: 19.5px;
+    font-size: 17px;
   }
 
   .nav-btn {
-    -webkit-flex-basis: 32px;
-    flex-basis: 32px;
-    width: 32px;
-    height: 32px;
+    -webkit-flex-basis: 26px;
+    flex-basis: 26px;
+    width: 26px;
+    height: 26px;
   }
 
   .btn-small {
-    height: 32px;
-    padding: 0 9px;
-    line-height: 30px;
+    height: 26px;
+    padding: 0 8px;
+    line-height: 24px;
   }
 
   .legend {
