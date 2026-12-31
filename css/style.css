@@ -442,19 +442,19 @@ a {
 
 .day-head {
   display: block;
-  height: 20px;
-  line-height: 20px;
+  height: 26px;
+  line-height: 26px;
 }
 
 .day-head .num {
   display: inline-block;
-  min-width: 22px;
-  height: 22px;
+  min-width: 26px;
+  height: 26px;
   color: #242822;
   font-family: Georgia, "Times New Roman", serif;
-  font-size: 16px;
+  font-size: 20px;
   font-weight: 700;
-  line-height: 22px;
+  line-height: 26px;
   text-align: center;
   border-radius: 50%;
 }
@@ -486,7 +486,7 @@ a {
   display: block;
   width: 7px;
   height: 7px;
-  margin: 7px 1px 0 0;
+  margin: 9px 1px 0 0;
   border-radius: 50%;
   background: #2d7a64;
 }
@@ -756,16 +756,6 @@ a {
   overflow-wrap: break-word;
 }
 
-.event-row-note {
-  display: block;
-  margin-top: 2px;
-  color: #777268;
-  font-size: 12px;
-  line-height: 1.4;
-  word-wrap: break-word;
-  overflow-wrap: break-word;
-}
-
 /* ------------------------------------------------------------------
  * Modals and forms
  * ---------------------------------------------------------------- */
@@ -859,14 +849,6 @@ a {
   line-height: 1.3;
   letter-spacing: 0.09em;
   text-transform: uppercase;
-}
-
-.label-optional {
-  color: #9a958a;
-  font-size: 10px;
-  font-weight: 400;
-  letter-spacing: 0.02em;
-  text-transform: none;
 }
 
 .field-input {
@@ -1135,15 +1117,15 @@ a {
   }
 
   .day-head {
-    height: 20px;
-    line-height: 20px;
+    height: 24px;
+    line-height: 24px;
   }
 
   .day-head .num {
-    min-width: 22px;
-    height: 22px;
-    font-size: 15.5px;
-    line-height: 22px;
+    min-width: 24px;
+    height: 24px;
+    font-size: 18px;
+    line-height: 24px;
   }
 
   .event-dot {

@@ -142,6 +142,6 @@ tests/                  Static, end-to-end, legacy-fallback checks, local server
 
 - Holiday data covers 2027–2028 only (plus the boundary school-holiday ranges noted above). Other months still show lunar dates and events.
 - School holidays are the **Eastern division** only. 2028 public holidays are calculated, not yet official.
-- Events are device-local, single-user, and not synced or exported. Event titles are capped at 80 characters and notes at 160.
+- Events are device-local, single-user, and not synced or exported. Event titles are capped at 80 characters.
 - Search, week/day views, recurring events, reminders and notifications are intentionally out of scope.
 - No real old iPad was available in the development environment; the iOS 9 code paths are simulated in Chrome tests and the AppCache manifest/MIME setup is verified, so do a final check on the actual iPad.

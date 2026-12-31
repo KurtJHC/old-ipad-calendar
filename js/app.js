@@ -194,7 +194,6 @@
             id: item.id,
             title: item.title.slice(0, 80),
             date: item.date,
-            note: typeof item.note === 'string' ? item.note.slice(0, 160) : '',
             createdAt: typeof item.createdAt === 'number' ? item.createdAt : 0
           });
         }
@@ -482,9 +481,6 @@
 
     var text = createEl('span', 'event-row-text');
     text.appendChild(createEl('span', 'event-row-title', ev.title));
-    if (ev.note) {
-      text.appendChild(createEl('span', 'event-row-note', ev.note));
-    }
     btn.appendChild(text);
 
     var li = document.createElement('li');
@@ -553,14 +549,12 @@
       els.eventModalTitle.textContent = 'Edit event';
       els.eventTitle.value = ev.title;
       els.eventDate.value = ev.date;
-      els.eventNote.value = ev.note || '';
       els.deleteEventBtn.className = 'btn btn-danger is-visible';
     } else {
       state.editingId = null;
       els.eventModalTitle.textContent = 'Add event';
       els.eventTitle.value = '';
       els.eventDate.value = dateKey || state.selectedKey;
-      els.eventNote.value = '';
       els.deleteEventBtn.className = 'btn btn-danger';
     }
     openModal(els.eventModal);
@@ -583,7 +577,6 @@
     }
     var title = trimStr(els.eventTitle.value);
     var dateKey = trimStr(els.eventDate.value);
-    var note = trimStr(els.eventNote.value);
 
     if (!title) {
       showFormError('Please enter a title for the event.');
@@ -607,7 +600,6 @@
             id: newList[i].id,
             title: title,
             date: dateKey,
-            note: note,
             createdAt: newList[i].createdAt
           };
           newList[i] = saved;
@@ -624,7 +616,6 @@
         id: makeEventId(),
         title: title,
         date: dateKey,
-        note: note,
         createdAt: (new Date()).getTime()
       };
       newList.push(saved);
@@ -949,7 +940,7 @@
       'monthName', 'yearName', 'todayBtn', 'calTable', 'calBody', 'dayEyebrow', 'selNum', 'selWeekday',
       'selMonthYear', 'selLunar', 'selLunarCn', 'selTags', 'addForDayBtn', 'dayEvents',
       'eventModal', 'eventModalTitle', 'eventModalClose', 'eventForm', 'eventTitle', 'eventDate',
-      'dateHint', 'eventNote', 'formError', 'deleteEventBtn', 'cancelEventBtn', 'saveEventBtn',
+      'dateHint', 'formError', 'deleteEventBtn', 'cancelEventBtn', 'saveEventBtn',
       'updateBanner', 'updateBtn', 'srStatus'
     ];
     var i;
