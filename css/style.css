@@ -16,6 +16,7 @@ html {
 
 body {
   margin: 0;
+  height: 100%;
   min-height: 100%;
   background: #f1eee6;
   color: #20231f;
@@ -60,6 +61,8 @@ a {
 
 .app {
   max-width: 1120px;
+  height: 100%;
+  min-height: 100%;
   margin: 0 auto;
   padding: 0;
 }
@@ -151,6 +154,7 @@ a {
 
 .layout {
   display: block;
+  height: 100%;
 }
 
 /* Wide screens: date and events form a compact vertical column on the
@@ -162,6 +166,7 @@ a {
   -webkit-box-align: stretch;
   -webkit-align-items: stretch;
   align-items: stretch;
+  min-height: 100%;
   overflow: hidden;
 }
 
@@ -209,6 +214,13 @@ a {
 }
 
 .calendar-section {
+  display: -webkit-box;
+  display: -webkit-flex;
+  display: flex;
+  -webkit-box-orient: vertical;
+  -webkit-box-direction: normal;
+  -webkit-flex-direction: column;
+  flex-direction: column;
   -webkit-box-flex: 1;
   -webkit-flex: 1 1 auto;
   flex: 1 1 auto;
@@ -353,6 +365,9 @@ a {
 }
 
 .cal-wrap {
+  -webkit-box-flex: 1;
+  -webkit-flex: 1 1 auto;
+  flex: 1 1 auto;
   background: #fffdf8;
   border: 1px solid #e2dccf;
   border-radius: 10px;
@@ -361,9 +376,14 @@ a {
 
 .cal {
   width: 100%;
+  height: 100%;
   margin: 0;
   border-collapse: collapse;
   table-layout: fixed;
+}
+
+.cal tbody tr {
+  height: 16.666%;
 }
 
 .cal th {
@@ -401,7 +421,8 @@ a {
   position: relative;
   display: block;
   width: 100%;
-  height: 78px;
+  height: 100%;
+  min-height: 78px;
   margin: 0;
   padding: 6px 8px 6px;
   overflow: hidden;
@@ -1218,7 +1239,8 @@ a {
   }
 
   .day {
-    height: 58px;
+    height: 100%;
+    min-height: 52px;
     padding: 4px 3px 4px 4px;
   }
 

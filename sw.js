@@ -7,7 +7,7 @@
  */
 'use strict';
 
-var CACHE_NAME = 'nsw-calendar-v10';
+var CACHE_NAME = 'nsw-calendar-v12';
 
 var APP_SHELL = [
   './',
