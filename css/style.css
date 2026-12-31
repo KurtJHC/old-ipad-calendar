@@ -55,105 +55,13 @@ a {
 }
 
 /* ------------------------------------------------------------------
- * Page frame and top bar
+ * Page frame
  * ---------------------------------------------------------------- */
 
 .app {
   max-width: 1120px;
   margin: 0 auto;
-  padding: 16px 22px 22px;
-}
-
-.topbar {
-  display: -webkit-box;
-  display: -webkit-flex;
-  display: flex;
-  -webkit-box-align: center;
-  -webkit-align-items: center;
-  align-items: center;
-  -webkit-box-pack: justify;
-  -webkit-justify-content: space-between;
-  justify-content: space-between;
-  min-height: 46px;
-  margin-bottom: 12px;
-}
-
-.brand {
-  display: -webkit-box;
-  display: -webkit-flex;
-  display: flex;
-  -webkit-box-align: center;
-  -webkit-align-items: center;
-  align-items: center;
-  min-width: 0;
-}
-
-.brand-mark {
-  display: block;
-  -webkit-box-flex: 0;
-  -webkit-flex: 0 0 42px;
-  flex: 0 0 42px;
-  width: 42px;
-  height: 46px;
-  margin-right: 11px;
-  border: 1px solid #d5cfbf;
-  border-radius: 9px;
-  background: #fffdf8;
-  overflow: hidden;
-  text-align: center;
-  box-shadow: 0 1px 1px rgba(31, 35, 31, 0.05);
-}
-
-.bm-top {
-  display: block;
-  height: 14px;
-  line-height: 14px;
-  background: #1d5c4b;
-  color: #fffdf8;
-  font-size: 7.5px;
-  font-weight: 700;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-}
-
-.bm-day {
-  display: block;
-  height: 30px;
-  line-height: 30px;
-  color: #1d5c4b;
-  font-family: Georgia, "Times New Roman", serif;
-  font-size: 20px;
-  font-weight: 700;
-}
-
-.brand-text {
-  min-width: 0;
-}
-
-.brand-text h1 {
-  margin: 0;
-  color: #1f241f;
-  font-family: Georgia, "Times New Roman", "Songti SC", serif;
-  font-size: 23px;
-  line-height: 1.1;
-  font-weight: 700;
-  letter-spacing: -0.01em;
-}
-
-.brand-text p {
-  margin: 3px 0 0;
-  color: #787368;
-  font-size: 11.5px;
-  line-height: 1.3;
-  letter-spacing: 0.01em;
-  white-space: nowrap;
-}
-
-.top-actions {
-  -webkit-box-flex: 0;
-  -webkit-flex: 0 0 auto;
-  flex: 0 0 auto;
-  margin-left: 12px;
+  padding: 12px 16px 16px;
 }
 
 /* ------------------------------------------------------------------
@@ -209,15 +117,6 @@ a {
   line-height: 36px;
 }
 
-.btn-plus {
-  display: inline-block;
-  margin-right: 4px;
-  font-size: 18px;
-  font-weight: 400;
-  line-height: 1;
-  vertical-align: -1px;
-}
-
 .btn-danger {
   display: none;
   padding: 0 8px;
@@ -234,14 +133,13 @@ a {
 .nav-btn:focus,
 .link-btn:focus,
 .close-btn:focus,
-.agenda-item:focus,
 .event-row:focus {
   -webkit-box-shadow: 0 0 0 2px rgba(29, 92, 75, 0.35);
   box-shadow: 0 0 0 2px rgba(29, 92, 75, 0.35);
 }
 
 /* ------------------------------------------------------------------
- * Single main block: today panel, events, month grid, extras
+ * Single main block: today panel, events, month grid
  * ---------------------------------------------------------------- */
 
 .card {
@@ -271,10 +169,10 @@ a {
 
 .today-panel {
   -webkit-box-flex: 0;
-  -webkit-flex: 0 0 44%;
-  flex: 0 0 44%;
+  -webkit-flex: 0 0 40%;
+  flex: 0 0 40%;
   min-width: 0;
-  padding: 20px 22px 18px;
+  padding: 14px 18px 13px;
   border-right: 1px solid #ebe5d8;
 }
 
@@ -283,14 +181,14 @@ a {
   -webkit-flex: 1 1 auto;
   flex: 1 1 auto;
   min-width: 0;
-  padding: 20px 22px 18px;
+  padding: 14px 18px 13px;
   background: #fdfbf6;
 }
 
 .eyebrow {
-  margin: 0 0 5px;
+  margin: 0 0 4px;
   color: #1d5c4b;
-  font-size: 10.5px;
+  font-size: 10px;
   font-weight: 700;
   line-height: 1.3;
   letter-spacing: 0.12em;
@@ -298,7 +196,7 @@ a {
 }
 
 .calendar-section {
-  padding: 10px 16px 10px;
+  padding: 8px 12px 8px;
 }
 
 /* ------------------------------------------------------------------
@@ -312,7 +210,7 @@ a {
   -webkit-box-align: center;
   -webkit-align-items: center;
   align-items: center;
-  min-height: 46px;
+  min-height: 40px;
   padding: 2px 2px 0;
 }
 
@@ -320,10 +218,10 @@ a {
   position: relative;
   display: block;
   -webkit-box-flex: 0;
-  -webkit-flex: 0 0 38px;
-  flex: 0 0 38px;
-  width: 38px;
-  height: 38px;
+  -webkit-flex: 0 0 34px;
+  flex: 0 0 34px;
+  width: 34px;
+  height: 34px;
   margin: 0;
   padding: 0;
   -webkit-appearance: none;
@@ -366,7 +264,7 @@ a {
   margin: 0 10px;
   color: #20231f;
   font-family: Georgia, "Times New Roman", "Songti SC", serif;
-  font-size: 26px;
+  font-size: 23px;
   font-weight: 400;
   line-height: 1.1;
   letter-spacing: -0.015em;
@@ -384,9 +282,9 @@ a {
 }
 
 .legend {
-  margin: 7px 2px 8px;
+  margin: 5px 2px 6px;
   color: #7a756a;
-  font-size: 10.5px;
+  font-size: 10px;
   line-height: 1.3;
 }
 
@@ -452,7 +350,7 @@ a {
 }
 
 .cal th {
-  height: 28px;
+  height: 25px;
   padding: 0;
   background: #faf7f0;
   border-bottom: 1px solid #e2dccf;
@@ -486,9 +384,9 @@ a {
   position: relative;
   display: block;
   width: 100%;
-  height: 86px;
+  height: 78px;
   margin: 0;
-  padding: 8px 9px 7px;
+  padding: 6px 8px 6px;
   overflow: hidden;
   -webkit-appearance: none;
   appearance: none;
@@ -527,19 +425,19 @@ a {
 
 .day-head {
   display: block;
-  height: 22px;
-  line-height: 22px;
+  height: 20px;
+  line-height: 20px;
 }
 
 .day-head .num {
   display: inline-block;
-  min-width: 24px;
-  height: 24px;
+  min-width: 22px;
+  height: 22px;
   color: #242822;
   font-family: Georgia, "Times New Roman", serif;
-  font-size: 17px;
+  font-size: 16px;
   font-weight: 700;
-  line-height: 24px;
+  line-height: 22px;
   text-align: center;
   border-radius: 50%;
 }
@@ -571,17 +469,17 @@ a {
   display: block;
   width: 7px;
   height: 7px;
-  margin: 8px 1px 0 0;
+  margin: 7px 1px 0 0;
   border-radius: 50%;
   background: #2d7a64;
 }
 
 .holiday-label {
   display: block;
-  margin-top: 2px;
+  margin-top: 1px;
   overflow: hidden;
   color: #9b372c;
-  font-size: 10px;
+  font-size: 9.5px;
   font-weight: 700;
   line-height: 1.25;
   letter-spacing: -0.005em;
@@ -591,13 +489,13 @@ a {
 
 .lunar {
   position: absolute;
-  left: 10px;
+  left: 8px;
   right: 6px;
-  bottom: 6px;
+  bottom: 5px;
   display: block;
   overflow: hidden;
   color: #8b8578;
-  font-size: 10px;
+  font-size: 9.5px;
   line-height: 1.25;
   letter-spacing: 0.01em;
   text-overflow: ellipsis;
@@ -607,14 +505,6 @@ a {
 .lunar.is-festival-label {
   color: #9a6b16;
   font-weight: 700;
-}
-
-.cal-note {
-  margin: 9px 2px 0;
-  color: #8a857a;
-  font-size: 10.5px;
-  line-height: 1.35;
-  text-align: center;
 }
 
 /* ------------------------------------------------------------------
@@ -635,12 +525,12 @@ a {
 .selected-num {
   display: block;
   -webkit-box-flex: 0;
-  -webkit-flex: 0 0 64px;
-  flex: 0 0 64px;
-  width: 64px;
+  -webkit-flex: 0 0 54px;
+  flex: 0 0 54px;
+  width: 54px;
   color: #1d5c4b;
   font-family: Georgia, "Times New Roman", serif;
-  font-size: 48px;
+  font-size: 42px;
   font-weight: 400;
   line-height: 1;
   letter-spacing: -0.03em;
@@ -654,7 +544,7 @@ a {
 .selected-weekday {
   display: block;
   color: #1d5c4b;
-  font-size: 11px;
+  font-size: 10.5px;
   font-weight: 700;
   line-height: 1.3;
   letter-spacing: 0.1em;
@@ -666,36 +556,32 @@ a {
   margin-top: 2px;
   color: #22261f;
   font-family: Georgia, "Times New Roman", serif;
-  font-size: 19px;
+  font-size: 18px;
   font-weight: 400;
   line-height: 1.25;
   white-space: nowrap;
 }
 
 .lunar-detail {
-  margin: 11px 0 0;
+  margin: 8px 0 0;
   color: #777268;
-  font-size: 12.5px;
-  line-height: 1.5;
+  font-size: 12px;
+  line-height: 1.45;
 }
 
 .lunar-cn {
   display: inline-block;
-  margin-right: 7px;
+  margin-right: 6px;
   color: #2b2f28;
-  font-size: 15px;
+  font-size: 14px;
   font-weight: 600;
   line-height: 1.3;
   letter-spacing: 0.02em;
   vertical-align: -1px;
 }
 
-.lunar-en {
-  display: inline;
-}
-
 .tags {
-  margin-top: 10px;
+  margin-top: 8px;
 }
 
 .tags:empty {
@@ -703,10 +589,10 @@ a {
 }
 
 .tag {
-  margin-top: 5px;
-  padding: 6px 9px;
+  margin-top: 4px;
+  padding: 5px 8px;
   border-radius: 8px;
-  font-size: 12px;
+  font-size: 11.5px;
   font-weight: 600;
   line-height: 1.4;
 }
@@ -718,11 +604,6 @@ a {
 .tag-public {
   background: #f9e8e4;
   color: #8f2f25;
-}
-
-.tag-school {
-  background: #faf0da;
-  color: #765010;
 }
 
 .tag-festival {
@@ -863,183 +744,6 @@ a {
   overflow-wrap: break-word;
 }
 
-.agenda-list {
-  margin: 0 -6px;
-  padding: 0;
-  list-style: none;
-}
-
-.agenda-list li {
-  margin: 0;
-  padding: 0;
-}
-
-.agenda-list li + li {
-  margin-top: 1px;
-}
-
-.agenda-list .empty {
-  margin: 0 6px;
-  padding: 2px 0;
-  color: #8a857a;
-  font-size: 12.5px;
-  line-height: 1.5;
-}
-
-.agenda-item {
-  display: block;
-  width: 100%;
-  margin: 0;
-  padding: 5px 6px;
-  -webkit-appearance: none;
-  appearance: none;
-  border: 0;
-  border-radius: 8px;
-  background: transparent;
-  color: inherit;
-  font-family: inherit;
-  text-align: left;
-  cursor: pointer;
-}
-
-.agenda-item:active {
-  background: #f2eee5;
-}
-
-.agenda-badge {
-  float: left;
-  display: block;
-  width: 27px;
-  height: 27px;
-  margin: 1px 10px 0 0;
-  border-radius: 7px;
-  font-family: Georgia, "Times New Roman", serif;
-  font-size: 13px;
-  font-weight: 700;
-  line-height: 27px;
-  text-align: center;
-}
-
-.agenda-text {
-  display: block;
-  overflow: hidden;
-}
-
-.agenda-title {
-  display: block;
-  color: #262a23;
-  font-size: 13px;
-  font-weight: 600;
-  line-height: 1.35;
-  word-wrap: break-word;
-  overflow-wrap: break-word;
-}
-
-.agenda-meta {
-  display: block;
-  margin-top: 1px;
-  color: #817b70;
-  font-size: 11.5px;
-  line-height: 1.35;
-  word-wrap: break-word;
-  overflow-wrap: break-word;
-}
-
-.type-public .agenda-badge {
-  background: #f7e5e1;
-  color: #933126;
-}
-
-.type-school .agenda-badge {
-  background: #f9eed9;
-  color: #775110;
-}
-
-.type-lunar .agenda-badge {
-  background: #f3ecdc;
-  color: #70541a;
-}
-
-.type-event .agenda-badge {
-  background: #e5f0ec;
-  color: #1d5c4b;
-}
-
-.agenda-block {
-  display: -webkit-box;
-  display: -webkit-flex;
-  display: flex;
-  -webkit-box-align: start;
-  -webkit-align-items: flex-start;
-  align-items: flex-start;
-  border-top: 1px solid #ebe5d8;
-  background: #fdfbf6;
-}
-
-.agenda-panel {
-  -webkit-box-flex: 1;
-  -webkit-flex: 1 1 50%;
-  flex: 1 1 50%;
-  min-width: 0;
-  padding: 15px 22px 14px;
-}
-
-.agenda-panel + .agenda-panel {
-  border-left: 1px solid #ebe5d8;
-}
-
-.block-foot {
-  display: -webkit-box;
-  display: -webkit-flex;
-  display: flex;
-  -webkit-box-align: center;
-  -webkit-align-items: center;
-  align-items: center;
-  -webkit-box-pack: justify;
-  -webkit-justify-content: space-between;
-  justify-content: space-between;
-  padding: 11px 22px 12px;
-  border-top: 1px solid #ebe5d8;
-  background: #fbf9f3;
-}
-
-.offline-status {
-  color: #7d786d;
-  font-size: 11px;
-  line-height: 1.35;
-}
-
-.offline-status:before {
-  display: inline-block;
-  width: 6px;
-  height: 6px;
-  margin-right: 5px;
-  border-radius: 50%;
-  background: #a8a296;
-  content: "";
-  vertical-align: 1px;
-}
-
-.offline-status.is-ready:before {
-  background: #2f8a6d;
-}
-
-.offline-status.is-saving:before {
-  background: #c49136;
-}
-
-.offline-status.is-error:before {
-  background: #b9574a;
-}
-
-.block-foot .link-btn {
-  -webkit-flex-shrink: 0;
-  flex-shrink: 0;
-  padding: 8px 0 8px 10px;
-  font-size: 11.5px;
-  white-space: nowrap;
-}
-
 /* ------------------------------------------------------------------
  * Modals and forms
  * ---------------------------------------------------------------- */
@@ -1073,10 +777,6 @@ a {
   box-shadow: 0 18px 46px rgba(15, 20, 16, 0.28);
   -webkit-box-sizing: border-box;
   box-sizing: border-box;
-}
-
-.modal-about {
-  max-width: 520px;
 }
 
 .modal-head {
@@ -1220,65 +920,6 @@ a {
   line-height: 42px;
 }
 
-.about-body {
-  color: #3f433b;
-  font-size: 13.5px;
-  line-height: 1.55;
-}
-
-.about-body h4 {
-  margin: 16px 0 5px;
-  color: #1d5c4b;
-  font-size: 11px;
-  font-weight: 700;
-  line-height: 1.3;
-  letter-spacing: 0.09em;
-  text-transform: uppercase;
-}
-
-.about-body h4:first-child {
-  margin-top: 2px;
-}
-
-.about-body p {
-  margin: 0 0 9px;
-}
-
-.about-body strong {
-  color: #22261f;
-}
-
-.about-body code {
-  padding: 1px 4px;
-  border-radius: 4px;
-  background: #f2eee5;
-  font-family: "SFMono-Regular", Menlo, Consolas, monospace;
-  font-size: 12px;
-}
-
-.about-body a {
-  color: #1d5c4b;
-  text-decoration: underline;
-  word-wrap: break-word;
-  overflow-wrap: break-word;
-}
-
-.about-body ol {
-  margin: 0 0 9px;
-  padding-left: 20px;
-}
-
-.about-body li {
-  margin: 0 0 6px;
-  padding-left: 2px;
-}
-
-.about-small {
-  color: #817b70;
-  font-size: 12px;
-  line-height: 1.5;
-}
-
 /* ------------------------------------------------------------------
  * Update banner, noscript
  * ---------------------------------------------------------------- */
@@ -1369,10 +1010,6 @@ a {
     background: #f4f0e6;
   }
 
-  .agenda-item:hover {
-    background: #f5f1e8;
-  }
-
   .event-row:hover {
     background: #f1ece1;
   }
@@ -1388,72 +1025,23 @@ a {
   }
 
   .today-panel {
-    padding: 17px 18px 15px;
+    padding: 13px 16px 12px;
     border-right: 0;
     border-bottom: 1px solid #ebe5d8;
   }
 
   .events-panel {
-    padding: 15px 18px 16px;
+    padding: 12px 16px 13px;
   }
 
   .calendar-section {
-    padding: 12px 12px 10px;
-  }
-
-  .agenda-block {
-    display: block;
-  }
-
-  .agenda-panel {
-    padding: 14px 18px 13px;
-  }
-
-  .agenda-panel + .agenda-panel {
-    border-left: 0;
-    border-top: 1px solid #ebe5d8;
-  }
-
-  .block-foot {
-    padding: 10px 18px 11px;
+    padding: 8px 10px 8px;
   }
 }
 
 @media (max-width: 600px) {
   .app {
-    padding: 10px 12px 18px;
-  }
-
-  .topbar {
-    margin-bottom: 10px;
-  }
-
-  .brand-mark {
-    -webkit-flex-basis: 38px;
-    flex-basis: 38px;
-    width: 38px;
-    height: 42px;
-    margin-right: 9px;
-  }
-
-  .bm-top {
-    height: 13px;
-    line-height: 13px;
-    font-size: 7px;
-  }
-
-  .bm-day {
-    height: 27px;
-    line-height: 27px;
-    font-size: 18px;
-  }
-
-  .brand-text h1 {
-    font-size: 21px;
-  }
-
-  .brand-text p {
-    display: none;
+    padding: 8px 10px 14px;
   }
 
   .btn {
@@ -1551,19 +1139,6 @@ a {
     font-size: 9px;
   }
 
-  .cal-note {
-    margin-top: 7px;
-    font-size: 9.5px;
-  }
-
-  .agenda-panel {
-    padding: 13px 14px 12px;
-  }
-
-  .block-foot {
-    padding: 10px 14px 11px;
-  }
-
   .modal-backdrop {
     padding: 10px 12px 24px;
   }
@@ -1575,10 +1150,6 @@ a {
 
   .modal-head h2 {
     font-size: 22px;
-  }
-
-  .about-body {
-    font-size: 13px;
   }
 }
 
@@ -1607,10 +1178,6 @@ a {
 
   .legend-item {
     margin-right: 7px;
-  }
-
-  .top-actions .btn {
-    padding: 0 11px;
   }
 }
 

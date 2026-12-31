@@ -7,10 +7,9 @@ A calm, low-power calendar web app for an old iPad stuck on **iOS 9.3.5 (Safari 
 ## Features
 
 - **One simple block** with:
-  - a **Today** panel (or selected day) showing the date, Chinese lunar date, zodiac year, and public/school/lunar tags;
+  - a **Today** panel (or selected day) showing the date, Chinese lunar day, and a public holiday or festival tag;
   - **Events** for that day, with add, edit and delete;
-  - a **month grid** (Monday-first, 6 rows) with public holidays, school holidays, lunar dates/festivals and an event dot;
-  - compact **This month** and **Coming up** lists.
+  - a **month grid** (Monday-first, 6 rows) with public holidays, school holidays, lunar dates/festivals and an event dot.
 - **NSW public holidays** for 2027 and 2028.
 - **NSW school holidays**, Eastern division, for the 2027 and 2028 school years (including the summer boundary ranges that fall in December 2026 and January 2029).
 - **Chinese lunar calendar** 1900–2100 with lunar dates on each day and festivals marked: Chinese New Year, Lunar New Year's Eve, Lantern Festival, Qingming, Dragon Boat, Qixi, Mid-Autumn, Double Ninth and Laba.
@@ -29,11 +28,8 @@ The page is a single main block rather than a calendar-plus-sidebar layout:
 ┌──────────────────────────────────────────────────────┐
 │  TODAY / selected day details  │  Events  [+ Add]    │
 ├──────────────────────────────────────────────────────┤
-│  ‹  Month Year  ›                                  Today │
+│  ‹  Month Year  ›                              Today │
 │  Month grid (Mon–Sun, 6 rows)                        │
-│  This month                    │  Coming up          │
-├──────────────────────────────────────────────────────┤
-│  Offline status                                  About │
 └──────────────────────────────────────────────────────┘
 ```
 
@@ -56,7 +52,7 @@ Data lives in [`js/data.js`](js/data.js). Checked on **31 December 2026**.
   - Christmas Day: Monday 25 December
   - Boxing Day: Tuesday 26 December
 
-  Re-check against the official list when NSW publishes its 2028 calendar. The app's About dialog states this clearly.
+  Re-check against the official list when NSW publishes its 2028 calendar.
 - The **August Bank Holiday** is not a declared public holiday and is intentionally not shown. Local/regional public holidays are not included.
 
 ### School holidays — Eastern division
@@ -86,7 +82,7 @@ Sources: <https://www.nsw.gov.au/about-nsw/school-holidays> and the Department o
 ## Install on an old iPad (iOS 9.3.5)
 
 1. Make sure the iPad is online and open <https://kurtjhc.github.io/old-ipad-calendar/> in **Safari**.
-2. Wait until the bottom of the page says **Available offline**. This is AppCache saving the page and its assets on iOS 9.
+2. Leave the page open for a few seconds while it loads so AppCache can save the page and its assets on iOS 9.
 3. Tap **Share → Add to Home Screen**, then **Add**.
 4. Open the new **Calendar** icon once while still online. The Home Screen app has its own AppCache and its own storage, so let it save its offline copy too.
 5. From then on, use the **Home Screen icon**. It opens without Safari's address bars and works without a network connection.
@@ -101,7 +97,7 @@ When a new version is deployed, the iPad checks its offline cache the next time 
 
 - **iOS 9 Safari:** AppCache via `<html manifest="calendar.appcache">`. GitHub Pages must serve `.appcache` as `text/cache-manifest` (it is listed as `text/cache-manifest` in the project's MIME setup; the local test server does the same). The manifest caches every local asset, uses relative URLs so it works under the `/old-ipad-calendar/` project path, and leaves other requests to `NETWORK: *`.
 - **Modern browsers:** `sw.js` with a cache-first strategy. It precaches the same set of assets under `CACHE_NAME`. Only same-origin `GET` requests are handled. Offline navigations fall back to the cached `index.html`.
-- The service worker is preferred when `navigator.serviceWorker` exists; otherwise the app's status logic uses `window.applicationCache`, and if neither exists it shows **Online only**.
+- The service worker is preferred when `navigator.serviceWorker` exists; otherwise the app falls back to `window.applicationCache`.
 - Asset lists in `calendar.appcache` and `sw.js` must stay in sync. When changing any static file, bump both `# VERSION:` in `calendar.appcache` and `CACHE_NAME` in `sw.js`. `tests/static-checks.js` verifies the two lists match.
 
 ## Local development
@@ -122,14 +118,9 @@ python3 tests/serve.py 8765
 # (optional: make acorn resolvable for a full ES5 parse; regex fallback otherwise)
 node tests/static-checks.js
 
-# End-to-end in Chrome via Playwright (171 checks)
-NODE_PATH=/path/to/node_modules node tests/e2e.js
-
-# Simulated iOS 9 branches: AppCache status/update UI and text date input
-NODE_PATH=/path/to/node_modules node tests/legacy-fallbacks.js
 ```
 
-The Playwright scripts use `/Applications/Google Chrome.app/Contents/MacOS/Google Chrome` on macOS. Set `APP_URL` to test another URL. `tests/make-icons.js` regenerates the PNG icons from `tests/icon-source.html` using Chrome + `sips`.
+`tests/make-icons.js` regenerates the PNG icons from `tests/icon-source.html` using Chrome + `sips` on macOS.
 
 ### File map
 
@@ -138,7 +129,7 @@ index.html              App shell, dialogs, iOS meta tags, AppCache manifest att
 css/style.css           iOS 9-safe styles (flexbox + prefixes, table grid, responsive)
 js/data.js              2027–2028 NSW public holidays, Eastern school holidays, Qingming
 js/lunar.js             1900–2100 lunar conversion, English labels, festival lookup
-js/app.js               Calendar, day panel, events, keyboard/swipe, offline status
+js/app.js               Calendar, day panel, events, keyboard/swipe, offline registration
 manifest.webmanifest    Web app manifest (modern browsers)
 sw.js                   Cache-first service worker
 calendar.appcache       iOS 9 AppCache manifest

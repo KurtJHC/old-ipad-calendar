@@ -9,9 +9,7 @@
     'January', 'February', 'March', 'April', 'May', 'June',
     'July', 'August', 'September', 'October', 'November', 'December'
   ];
-  var MONTHS_SHORT = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
   var WEEKDAYS = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
-  var WEEKDAYS_SHORT = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
 
   var state = {
     todayKey: '',
@@ -113,11 +111,6 @@
     return new Date(Date.UTC(y, m, 0)).getUTCDate();
   }
 
-  function utcMs(key) {
-    var p = parseKey(key);
-    return Date.UTC(p.y, p.m - 1, p.d);
-  }
-
   function dayOfWeek(key) {
     var p = parseKey(key);
     return new Date(Date.UTC(p.y, p.m - 1, p.d)).getUTCDay();
@@ -138,45 +131,9 @@
     return keyFromParts(ty, tm, td);
   }
 
-  function daysBetweenKeys(a, b) {
-    return Math.round((utcMs(b) - utcMs(a)) / 86400000);
-  }
-
   function formatFullDate(key) {
     var p = parseKey(key);
     return WEEKDAYS[dayOfWeek(key)] + ' ' + p.d + ' ' + MONTHS[p.m - 1] + ' ' + p.y;
-  }
-
-  function formatShortDate(key, referenceYear) {
-    var p = parseKey(key);
-    var text = WEEKDAYS_SHORT[dayOfWeek(key)] + ' ' + p.d + ' ' + MONTHS_SHORT[p.m - 1];
-    if (referenceYear && p.y !== referenceYear) {
-      text += ' ' + p.y;
-    }
-    return text;
-  }
-
-  function formatRange(startKey, endKey) {
-    var s = parseKey(startKey);
-    var e = parseKey(endKey);
-    if (s.y === e.y) {
-      if (s.m === e.m) {
-        return s.d + '–' + e.d + ' ' + MONTHS_SHORT[s.m - 1] + ' ' + s.y;
-      }
-      return s.d + ' ' + MONTHS_SHORT[s.m - 1] + ' – ' + e.d + ' ' + MONTHS_SHORT[e.m - 1] + ' ' + s.y;
-    }
-    return s.d + ' ' + MONTHS_SHORT[s.m - 1] + ' ' + s.y + ' – ' + e.d + ' ' + MONTHS_SHORT[e.m - 1] + ' ' + e.y;
-  }
-
-  function relativeDayLabel(key) {
-    var diff = daysBetweenKeys(state.todayKey, key);
-    if (diff === 0) {
-      return 'Today';
-    }
-    if (diff === 1) {
-      return 'Tomorrow';
-    }
-    return formatShortDate(key, parseKey(state.todayKey).y);
   }
 
   /* ---------------------------------------------------------------
@@ -295,8 +252,6 @@
 
   function updateToday(now) {
     state.todayKey = keyFromDateObj(now);
-    els.brandMonth.textContent = MONTHS_SHORT[now.getMonth()].toUpperCase();
-    els.brandDay.textContent = now.getDate();
   }
 
   function refreshToday() {
@@ -357,8 +312,6 @@
     els.yearName.textContent = state.viewYear;
     renderCalendar();
     renderDayPanel();
-    renderMonthList();
-    renderUpcoming();
     els.calTable.setAttribute('aria-label', 'Calendar for ' + MONTHS[state.viewMonth] + ' ' + state.viewYear);
   }
 
@@ -488,7 +441,6 @@
     var lunar = getLunar(key);
     var festival = getFestival(key, lunar);
     var pub = getPublicHoliday(key);
-    var school = getSchoolHoliday(key);
 
     els.dayEyebrow.textContent = key === state.todayKey ? 'Today' : 'Selected day';
 
@@ -498,11 +450,9 @@
 
     if (lunar) {
       els.selLunarCn.textContent = lunar.cn;
-      els.selLunarCn.style.display = '';
-      els.selLunarEn.textContent = Lunar.english(lunar);
+      els.selLunar.style.display = '';
     } else {
-      els.selLunarCn.style.display = 'none';
-      els.selLunarEn.textContent = 'Chinese lunar dates are available for 1900–2100.';
+      els.selLunar.style.display = 'none';
     }
 
     clearNode(els.selTags);
@@ -511,12 +461,6 @@
         ? 'Public holiday · Additional day for ' + pub.name.substring('Additional public holiday for '.length)
         : 'Public holiday · ' + pub.name;
       els.selTags.appendChild(createEl('div', 'tag tag-public', pubText));
-    }
-    if (school) {
-      var dayNo = daysBetweenKeys(school.start, key) + 1;
-      var totalDays = daysBetweenKeys(school.start, school.end) + 1;
-      els.selTags.appendChild(createEl('div', 'tag tag-school',
-        school.label + ' · Eastern division · day ' + dayNo + ' of ' + totalDays));
     }
     if (festival) {
       els.selTags.appendChild(createEl('div', 'tag tag-festival', festival.en + ' · ' + festival.cn));
@@ -561,138 +505,12 @@
     }
   }
 
-  function makeAgendaItem(entry) {
-    var li = document.createElement('li');
-    var btn = document.createElement('button');
-    btn.type = 'button';
-    btn.className = 'agenda-item type-' + entry.type;
-    btn.setAttribute('data-select-date', entry.key);
-
-    btn.appendChild(createEl('span', 'agenda-badge', entry.day));
-
-    var text = createEl('span', 'agenda-text');
-    text.appendChild(createEl('span', 'agenda-title', entry.title));
-    if (entry.meta) {
-      text.appendChild(createEl('span', 'agenda-meta', entry.meta));
-    }
-    btn.appendChild(text);
-    li.appendChild(btn);
-    return li;
-  }
-
-  function renderMonthList() {
-    clearNode(els.monthList);
-
-    var vy = state.viewYear;
-    var vm = state.viewMonth;
-    var dim = daysInMonth(vy, vm + 1);
-    var monthStart = keyFromParts(vy, vm + 1, 1);
-    var monthEnd = keyFromParts(vy, vm + 1, dim);
-    var entries = [];
-    var d, key, lunar, fest, pub;
-
-    for (d = 1; d <= dim; d++) {
-      key = keyFromParts(vy, vm + 1, d);
-      lunar = getLunar(key);
-      pub = getPublicHoliday(key);
-      fest = getFestival(key, lunar);
-
-      if (pub) {
-        entries.push({ key: key, day: d, order: 0, type: 'public', title: pub.name, meta: 'Public holiday' });
-      }
-      if (fest) {
-        entries.push({
-          key: key, day: d, order: 2, type: 'lunar',
-          title: fest.en + ' · ' + fest.cn,
-          meta: fest.type === 'solar' ? 'Traditional festival' : 'Lunar festival'
-        });
-      }
-    }
-
-    var ranges = DATA.schoolHolidays || [];
-    var i;
-    for (i = 0; i < ranges.length; i++) {
-      var r = ranges[i];
-      if (r.start <= monthEnd && r.end >= monthStart) {
-        var clipStart = r.start > monthStart ? r.start : monthStart;
-        entries.push({
-          key: clipStart,
-          day: parseKey(clipStart).d,
-          order: 1,
-          type: 'school',
-          title: r.label,
-          meta: formatRange(r.start, r.end) + ' · Eastern division'
-        });
-      }
-    }
-
-    entries.sort(function (a, b) {
-      if (a.key < b.key) {
-        return -1;
-      }
-      if (a.key > b.key) {
-        return 1;
-      }
-      if (a.order !== b.order) {
-        return a.order - b.order;
-      }
-      return a.day - b.day;
-    });
-
-    if (!entries.length) {
-      els.monthList.appendChild(createEl('li', 'empty', 'No public holidays, school holidays or lunar festivals this month.'));
-      return;
-    }
-    for (i = 0; i < entries.length; i++) {
-      els.monthList.appendChild(makeAgendaItem(entries[i]));
-    }
-  }
-
-  function renderUpcoming() {
-    clearNode(els.upcomingList);
-
-    var list = [];
-    var i;
-    for (i = 0; i < state.events.length; i++) {
-      if (state.events[i].date >= state.todayKey) {
-        list.push(state.events[i]);
-      }
-    }
-    list.sort(function (a, b) {
-      if (a.date !== b.date) {
-        return a.date < b.date ? -1 : 1;
-      }
-      if (a.createdAt !== b.createdAt) {
-        return a.createdAt - b.createdAt;
-      }
-      return a.title < b.title ? -1 : (a.title > b.title ? 1 : 0);
-    });
-    list = list.slice(0, 6);
-
-    if (!list.length) {
-      els.upcomingList.appendChild(createEl('li', 'empty', 'No upcoming events.'));
-      return;
-    }
-    for (i = 0; i < list.length; i++) {
-      var ev = list[i];
-      els.upcomingList.appendChild(makeAgendaItem({
-        key: ev.date,
-        day: parseKey(ev.date).d,
-        type: 'event',
-        title: ev.title,
-        meta: relativeDayLabel(ev.date)
-      }));
-    }
-  }
-
   /* ---------------------------------------------------------------
    * Modals and forms
    * ------------------------------------------------------------- */
 
   function anyModalOpen() {
-    var backdrop = hasClass(els.eventModal, 'is-open') ? els.eventModal
-      : (hasClass(els.aboutModal, 'is-open') ? els.aboutModal : null);
-    return backdrop;
+    return hasClass(els.eventModal, 'is-open') ? els.eventModal : null;
   }
 
   function openModal(backdrop) {
@@ -757,19 +575,6 @@
     closeModal(els.eventModal);
     state.editingId = null;
     showFormError('');
-  }
-
-  function openAboutModal() {
-    openModal(els.aboutModal);
-    try {
-      els.aboutCloseX.focus();
-    } catch (err) {
-      /* ignore */
-    }
-  }
-
-  function closeAboutModal() {
-    closeModal(els.aboutModal);
   }
 
   function handleEventSubmit(e) {
@@ -905,8 +710,6 @@
     if (k === 27) {
       if (hasClass(els.eventModal, 'is-open')) {
         closeEventModal();
-      } else if (hasClass(els.aboutModal, 'is-open')) {
-        closeAboutModal();
       }
       return;
     }
@@ -919,7 +722,7 @@
   }
 
   /* ---------------------------------------------------------------
-   * Calendar and sidebar interactions
+   * Calendar interactions
    * ------------------------------------------------------------- */
 
   function focusSelectedDay() {
@@ -990,19 +793,6 @@
     focusSelectedDay();
   }
 
-  function onAgendaClick(e) {
-    var target = e.target || e.srcElement;
-    var root = e.currentTarget || e.target;
-    var btn = closestByAttr(target, 'data-select-date', root);
-    if (!btn) {
-      return;
-    }
-    var key = btn.getAttribute('data-select-date');
-    if (key) {
-      goToDate(key);
-    }
-  }
-
   function onDayEventsClick(e) {
     var target = e.target || e.srcElement;
     var btn = closestByAttr(target, 'data-event-id', els.dayEvents);
@@ -1055,6 +845,9 @@
    * ------------------------------------------------------------- */
 
   function setOfflineStatus(cls, text) {
+    if (!els.offlineStatus) {
+      return;
+    }
     els.offlineStatus.className = 'offline-status ' + cls;
     els.offlineStatus.textContent = text;
   }
@@ -1092,7 +885,7 @@
     };
 
     appCache.addEventListener('checking', function () {
-      if (els.offlineStatus.textContent.indexOf('Available') === -1) {
+      if (els.offlineStatus && els.offlineStatus.textContent.indexOf('Available') === -1) {
         setOfflineStatus('is-saving', 'Checking offline copy…');
       }
     }, false);
@@ -1152,14 +945,12 @@
 
   function cacheElements() {
     var ids = [
-      'brandMonth', 'brandDay', 'addEventBtn', 'calendarPanel', 'prevBtn', 'nextBtn',
+      'calendarPanel', 'prevBtn', 'nextBtn',
       'monthName', 'yearName', 'todayBtn', 'calTable', 'calBody', 'dayEyebrow', 'selNum', 'selWeekday',
-      'selMonthYear', 'selLunarCn', 'selLunarEn', 'selTags', 'addForDayBtn', 'dayEvents',
-      'monthList', 'upcomingList', 'offlineStatus', 'aboutBtn', 'eventModal',
-      'eventModalTitle', 'eventModalClose', 'eventForm', 'eventTitle', 'eventDate', 'dateHint',
-      'eventNote', 'formError', 'deleteEventBtn', 'cancelEventBtn', 'saveEventBtn',
-      'aboutModal', 'aboutCloseX', 'aboutCloseBtn', 'updateBanner', 'updateBtn',
-      'srStatus', 'monthTitle'
+      'selMonthYear', 'selLunar', 'selLunarCn', 'selTags', 'addForDayBtn', 'dayEvents',
+      'eventModal', 'eventModalTitle', 'eventModalClose', 'eventForm', 'eventTitle', 'eventDate',
+      'dateHint', 'eventNote', 'formError', 'deleteEventBtn', 'cancelEventBtn', 'saveEventBtn',
+      'updateBanner', 'updateBtn', 'srStatus'
     ];
     var i;
     for (i = 0; i < ids.length; i++) {
@@ -1171,9 +962,6 @@
     els.prevBtn.addEventListener('click', function () { stepMonth(-1); }, false);
     els.nextBtn.addEventListener('click', function () { stepMonth(1); }, false);
     els.todayBtn.addEventListener('click', goToday, false);
-    els.addEventBtn.addEventListener('click', function () {
-      openEventModal(null, state.selectedKey);
-    }, false);
     els.addForDayBtn.addEventListener('click', function () {
       openEventModal(null, state.selectedKey);
     }, false);
@@ -1181,8 +969,6 @@
     els.calBody.addEventListener('click', onCalendarClick, false);
     els.calBody.addEventListener('keydown', onCalendarKeyDown, false);
     els.dayEvents.addEventListener('click', onDayEventsClick, false);
-    els.monthList.addEventListener('click', onAgendaClick, false);
-    els.upcomingList.addEventListener('click', onAgendaClick, false);
 
     els.eventForm.addEventListener('submit', handleEventSubmit, false);
     els.deleteEventBtn.addEventListener('click', handleDelete, false);
@@ -1191,15 +977,6 @@
     els.eventModal.addEventListener('click', function (e) {
       if ((e.target || e.srcElement) === els.eventModal) {
         closeEventModal();
-      }
-    }, false);
-
-    els.aboutBtn.addEventListener('click', openAboutModal, false);
-    els.aboutCloseX.addEventListener('click', closeAboutModal, false);
-    els.aboutCloseBtn.addEventListener('click', closeAboutModal, false);
-    els.aboutModal.addEventListener('click', function (e) {
-      if ((e.target || e.srcElement) === els.aboutModal) {
-        closeAboutModal();
       }
     }, false);
 

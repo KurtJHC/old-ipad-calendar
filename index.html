@@ -23,22 +23,6 @@
 </head>
 <body>
   <div class="app" id="app">
-    <header class="topbar">
-      <div class="brand">
-        <span class="brand-mark" aria-hidden="true">
-          <span class="bm-top" id="brandMonth">DEC</span>
-          <span class="bm-day" id="brandDay">31</span>
-        </span>
-        <div class="brand-text">
-          <h1>Calendar</h1>
-          <p>NSW holidays · school holidays · lunar dates</p>
-        </div>
-      </div>
-      <div class="top-actions">
-        <button type="button" class="btn btn-primary" id="addEventBtn"><span class="btn-plus" aria-hidden="true">+</span> Add event</button>
-      </div>
-    </header>
-
     <main class="layout">
       <section class="card main-card" aria-label="Day details, events and month calendar">
         <div class="today-block">
@@ -51,10 +35,7 @@
                 <span class="selected-monthyear" id="selMonthYear">December 2026</span>
               </span>
             </h2>
-            <p class="lunar-detail">
-              <span class="lunar-cn" id="selLunarCn">冬月廿三</span>
-              <span class="lunar-en" id="selLunarEn">Lunar 23rd day of the 11th month · Year of the Horse</span>
-            </p>
+            <p class="lunar-detail" id="selLunar"><span class="lunar-cn" id="selLunarCn">冬月廿三</span></p>
             <div class="tags" id="selTags"></div>
           </section>
 
@@ -99,26 +80,7 @@
               <tbody id="calBody"></tbody>
             </table>
           </div>
-
-          <p class="cal-note">NSW public holidays 2027–2028 (2028 calculated from the Act) · School holidays (Eastern) 2027–2028 · Lunar dates 1900–2100</p>
         </section>
-
-        <div class="agenda-block">
-          <section class="agenda-panel" aria-labelledby="monthListTitle">
-            <h3 class="section-title" id="monthListTitle">This month</h3>
-            <ul class="agenda-list" id="monthList"></ul>
-          </section>
-
-          <section class="agenda-panel" aria-labelledby="upcomingTitle">
-            <h3 class="section-title" id="upcomingTitle">Coming up</h3>
-            <ul class="agenda-list" id="upcomingList"></ul>
-          </section>
-        </div>
-
-        <footer class="block-foot">
-          <span class="offline-status is-saving" id="offlineStatus">Saving for offline use…</span>
-          <button type="button" class="link-btn" id="aboutBtn">About &amp; data</button>
-        </footer>
       </section>
     </main>
   </div>
@@ -150,38 +112,6 @@
           <button type="submit" class="btn btn-primary" id="saveEventBtn">Save event</button>
         </div>
       </form>
-    </div>
-  </div>
-
-  <!-- About / data sources / install help -->
-  <div class="modal-backdrop" id="aboutModal" aria-hidden="true">
-    <div class="modal modal-about" role="dialog" aria-modal="true" aria-labelledby="aboutTitle">
-      <div class="modal-head">
-        <h2 id="aboutTitle">About &amp; data</h2>
-        <button type="button" class="close-btn" id="aboutCloseX" aria-label="Close">×</button>
-      </div>
-      <div class="about-body">
-        <h4>Holidays in this calendar</h4>
-        <p><strong>NSW public holidays: 2027–2028.</strong> The 2027 dates are the official list at <a href="https://www.nsw.gov.au/about-nsw/public-holidays" target="_blank" rel="noopener">nsw.gov.au/about-nsw/public-holidays</a> (checked 31 December 2026). The NSW Government had not yet published 2028 statewide holidays, so the <strong>2028 dates are calculated</strong> from the standard rules in the Public Holidays Act 2010 (NSW): New Year’s Day on Saturday 1 January adds Monday 3 January; Easter is 14–17 April; Anzac Day is Tuesday 25 April with no substitute day; King’s Birthday is Monday 12 June; Labour Day is Monday 2 October; Christmas Day and Boxing Day fall on Monday 25 and Tuesday 26 December. Re-check when the 2028 list is published. The August Bank Holiday is not a declared public holiday, and local or regional holidays are not included.</p>
-        <p><strong>NSW school holidays: Eastern division, 2027–2028 school years</strong>, including the summer boundary ranges (18 December 2026 – 27 January 2027 and 22 December 2028 – 25 January 2029) so those months are complete. Sources: <a href="https://www.nsw.gov.au/about-nsw/school-holidays" target="_blank" rel="noopener">nsw.gov.au/about-nsw/school-holidays</a> and the Department of Education’s <a href="https://education.nsw.gov.au/schooling/calendars/future-and-past-nsw-term-and-vacation-dates" target="_blank" rel="noopener">future term and holiday dates</a> (checked 31 December 2026). The Eastern division covers Sydney, Newcastle, Wollongong and most of NSW; Western division summer dates differ. For 2028, term boundaries and holidays are official; individual student attendance days had not yet been published.</p>
-        <p><strong>Chinese lunar calendar: 1900–2100.</strong> Each day shows its lunar date. Chinese New Year, Lantern Festival, Qingming, Dragon Boat Festival, Qixi, Mid-Autumn Festival, Double Ninth Festival, Laba Festival and Lunar New Year’s Eve are marked. Qingming dates are listed for 2027–2028.</p>
-
-        <h4>Your events</h4>
-        <p>Events are saved only on this device, in this browser’s <code>localStorage</code>. Nothing is uploaded, and there are no accounts, ads or trackers. Clearing website data or removing the Home Screen app deletes its events.</p>
-
-        <h4>Use it as an app on an old iPad</h4>
-        <ol>
-          <li>Open this page in Safari while online. Wait until the bottom of the page says <em>Available offline</em>.</li>
-          <li>Tap <strong>Share</strong>, then <strong>Add to Home Screen</strong>.</li>
-          <li>Open the new <strong>Calendar</strong> icon once while online so the app saves its own offline copy.</li>
-          <li>Add events from the Home Screen app. On iPad, Safari and the Home Screen app keep separate event lists, so pick the icon for day-to-day use.</li>
-        </ol>
-        <p class="about-small">iOS 9.3.5 has no service workers, so this page also includes an AppCache manifest for offline use on old Safari. Newer browsers use a service worker instead. Updates appear on the next visit; if an update is ready, a <em>Reload</em> button appears.</p>
-      </div>
-      <div class="modal-actions">
-        <span class="spacer"></span>
-        <button type="button" class="btn btn-primary" id="aboutCloseBtn">Close</button>
-      </div>
     </div>
   </div>
 
