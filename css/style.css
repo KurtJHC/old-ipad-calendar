@@ -123,23 +123,19 @@ a {
 }
 
 .btn-icon {
-  display: -webkit-box;
-  display: -webkit-flex;
-  display: flex;
-  -webkit-box-align: center;
-  -webkit-align-items: center;
-  align-items: center;
-  -webkit-box-pack: center;
-  -webkit-justify-content: center;
-  justify-content: center;
+  position: relative;
   width: 30px;
   padding: 0;
 }
 
 .btn-icon svg {
+  position: absolute;
+  top: 50%;
+  left: 50%;
   display: block;
   width: 16px;
   height: 16px;
+  margin: -8px 0 0 -8px;
 }
 
 .view-toggle .view-icon {
@@ -362,15 +358,8 @@ a {
 }
 
 .legend-item {
-  display: -webkit-box;
-  display: -webkit-flex;
-  display: flex;
-  -webkit-box-align: center;
-  -webkit-align-items: center;
-  align-items: center;
-  -webkit-box-pack: center;
-  -webkit-justify-content: center;
-  justify-content: center;
+  position: relative;
+  display: block;
   width: 28px;
   height: 28px;
   margin: 0 2px 0 0;
@@ -425,9 +414,13 @@ a {
 }
 
 .legend-icon {
+  position: absolute;
+  top: 50%;
+  left: 50%;
   display: block;
   width: 18px;
   height: 18px;
+  margin: -9px 0 0 -9px;
   pointer-events: none;
 }
 
@@ -943,15 +936,8 @@ a {
 }
 
 .add-link {
-  display: -webkit-box;
-  display: -webkit-flex;
-  display: flex;
-  -webkit-box-align: center;
-  -webkit-align-items: center;
-  align-items: center;
-  -webkit-box-pack: center;
-  -webkit-justify-content: center;
-  justify-content: center;
+  position: relative;
+  display: block;
   width: 26px;
   height: 26px;
   padding: 0;
@@ -963,10 +949,13 @@ a {
 }
 
 .add-link .add-icon {
+  position: absolute;
+  top: 50%;
+  left: 50%;
   display: block;
   width: 14px;
   height: 14px;
-  margin: 0;
+  margin: -7px 0 0 -7px;
   font-size: inherit;
   font-weight: inherit;
   vertical-align: 0;
@@ -1429,6 +1418,7 @@ a {
   .add-link .add-icon {
     width: 12px;
     height: 12px;
+    margin: -6px 0 0 -6px;
   }
 
   .event-list {
@@ -1499,6 +1489,7 @@ a {
   .cal-toolbar .btn-icon svg {
     width: 13px;
     height: 13px;
+    margin: -6.5px 0 0 -6.5px;
   }
 
   .legend {
@@ -1514,6 +1505,7 @@ a {
   .legend-icon {
     width: 15px;
     height: 15px;
+    margin: -7.5px 0 0 -7.5px;
   }
 
   .cal th {
