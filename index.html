@@ -10,7 +10,7 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
   <meta name="apple-mobile-web-app-title" content="Calendar">
   <meta name="format-detection" content="telephone=no">
-  <meta name="theme-color" content="#1d5c4b">
+  <meta name="theme-color" content="#f3f0e9">
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="apple-touch-icon" sizes="180x180" href="icons/icon-180.png">
   <link rel="apple-touch-icon" sizes="152x152" href="icons/icon-152.png">
@@ -24,25 +24,29 @@
 <body>
   <div class="app" id="app">
     <main class="layout">
-      <section class="card main-card" aria-label="Day details, events and month calendar">
+      <section class="card main-card" id="mainCard" aria-label="Day details, events and month calendar">
         <div class="today-block">
           <section class="today-panel" aria-labelledby="selectedDayHeading">
             <p class="eyebrow" id="dayEyebrow">Today</p>
             <h2 class="selected-heading" id="selectedDayHeading">
               <span class="selected-num" id="selNum">31</span>
               <span class="selected-meta">
-                <span class="selected-weekday" id="selWeekday">Thursday</span>
                 <span class="selected-monthyear" id="selMonthYear">December 2026</span>
+                <span class="selected-sub">
+                  <span class="selected-weekday" id="selWeekday">Thursday</span>
+                  <span class="lunar-detail" id="selLunar"><span class="lunar-cn" id="selLunarCn">冬月廿三</span></span>
+                </span>
               </span>
             </h2>
-            <p class="lunar-detail" id="selLunar"><span class="lunar-cn" id="selLunarCn">冬月廿三</span></p>
             <div class="tags" id="selTags"></div>
           </section>
 
           <section class="events-panel" aria-labelledby="eventsTitle">
             <div class="events-head">
               <h3 class="section-title" id="eventsTitle">Events</h3>
-              <button type="button" class="link-btn add-link" id="addForDayBtn"><span aria-hidden="true">+</span> Add</button>
+              <button type="button" class="link-btn add-link" id="addForDayBtn" aria-label="Add event" title="Add event">
+                <svg class="add-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 5v14M5 12h14"/></svg>
+              </button>
             </div>
             <ul class="event-list" id="dayEvents"></ul>
           </section>
@@ -54,17 +58,34 @@
             <h2 class="month-title" id="monthTitle" aria-live="polite"><span id="monthName">December</span> <span class="year" id="yearName">2026</span></h2>
             <button type="button" class="nav-btn" id="nextBtn" aria-label="Next month"><span class="chev chev-right" aria-hidden="true"></span></button>
             <span class="toolbar-spacer"></span>
-            <button type="button" class="btn btn-small btn-ghost" id="todayBtn">Today</button>
+            <div class="legend" role="group" aria-label="Highlight categories">
+              <button type="button" class="legend-item legend-public is-active" id="legendPublic" aria-pressed="true" title="Public holiday">
+                <svg class="legend-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 21V3"/><path d="M5 4h13l-3 4 3 4H5"/></svg>
+                <span class="sr-only">Public holiday</span>
+              </button>
+              <button type="button" class="legend-item legend-school is-active" id="legendSchool" aria-pressed="true" title="School holidays">
+                <svg class="legend-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 6.042A8.967 8.967 0 0 0 6 3.75c-1.052 0-2.062.18-3 .512v14.25A8.987 8.987 0 0 1 6 18c2.305 0 4.408.867 6 2.292m0-14.25a8.966 8.966 0 0 1 6-2.292c1.052 0 2.062.18 3 .512v14.25A8.987 8.987 0 0 0 18 18a8.967 8.967 0 0 0-6 2.292m0-14.25v14.25"/></svg>
+                <span class="sr-only">School holidays</span>
+              </button>
+              <button type="button" class="legend-item legend-lunar is-active" id="legendLunar" aria-pressed="true" title="Lunar festival">
+                <svg class="legend-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M21.752 15.002A9.72 9.72 0 0 1 18 15.75c-5.385 0-9.75-4.365-9.75-9.75 0-1.33.266-2.597.748-3.752A9.753 9.753 0 0 0 3 11.25C3 16.635 7.365 21 12.75 21a9.753 9.753 0 0 0 9.002-5.998Z"/></svg>
+                <span class="sr-only">Lunar festival</span>
+              </button>
+              <button type="button" class="legend-item legend-event is-active" id="legendEvent" aria-pressed="true" title="Your event">
+                <svg class="legend-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M17.593 3.322c1.1.128 1.907 1.077 1.907 2.185V21L12 17.25 4.5 21V5.507c0-1.108.806-2.057 1.907-2.185a48.507 48.507 0 0 1 11.186 0Z"/></svg>
+                <span class="sr-only">Your event</span>
+              </button>
+            </div>
+            <button type="button" class="btn btn-small btn-ghost btn-icon view-toggle" id="viewToggleBtn" aria-controls="yearWrap" aria-label="Show all months" title="Year view">
+              <svg class="view-icon view-icon-year" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3.5" y="3.5" width="7" height="7" rx="1"/><rect x="13.5" y="3.5" width="7" height="7" rx="1"/><rect x="3.5" y="13.5" width="7" height="7" rx="1"/><rect x="13.5" y="13.5" width="7" height="7" rx="1"/></svg>
+              <svg class="view-icon view-icon-month" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3.5" y="5" width="17" height="15.5" rx="2"/><path d="M3.5 9.5h17M8 3v4M16 3v4"/></svg>
+            </button>
+            <button type="button" class="btn btn-small btn-ghost btn-icon" id="todayBtn" aria-label="Go to today" title="Today">
+              <svg class="btn-icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3.5" y="5" width="17" height="15.5" rx="2"/><path d="M3.5 9.5h17M8 3v4M16 3v4"/><circle cx="12" cy="15" r="1.8" fill="currentColor" stroke="none"/></svg>
+            </button>
           </div>
 
-          <div class="legend" aria-label="Legend">
-            <span class="legend-item"><i class="swatch swatch-public" aria-hidden="true"></i>Public holiday</span>
-            <span class="legend-item"><i class="swatch swatch-school" aria-hidden="true"></i>School holidays</span>
-            <span class="legend-item"><i class="swatch swatch-lunar" aria-hidden="true"></i>Lunar festival</span>
-            <span class="legend-item"><i class="swatch swatch-event" aria-hidden="true"></i>Your event</span>
-          </div>
-
-          <div class="cal-wrap">
+          <div class="cal-wrap" id="calWrap">
             <table class="cal" id="calTable" aria-label="Month calendar">
               <thead>
                 <tr>
@@ -80,6 +101,8 @@
               <tbody id="calBody"></tbody>
             </table>
           </div>
+
+          <div class="year-wrap" id="yearWrap" aria-label="All months"></div>
         </section>
       </section>
     </main>

@@ -14,11 +14,18 @@
   var state = {
     todayKey: '',
     selectedKey: '',
+    viewMode: 'month',
     viewYear: 2026,
     viewMonth: 0,
     events: [],
     editingId: null,
-    lastFocus: null
+    lastFocus: null,
+    highlights: {
+      'public': true,
+      school: true,
+      lunar: true,
+      event: true
+    }
   };
 
   var els = {};
@@ -297,9 +304,88 @@
     var now = new Date();
     updateToday(now);
     state.selectedKey = state.todayKey;
+    state.viewMode = 'month';
     state.viewYear = now.getFullYear();
     state.viewMonth = now.getMonth();
     renderAll();
+  }
+
+  function stepYear(delta) {
+    var y = state.viewYear + delta;
+    var p = parseKey(state.selectedKey);
+    var d = Math.min(p.d, daysInMonth(y, p.m));
+    state.viewYear = y;
+    state.selectedKey = keyFromParts(y, p.m, d);
+    renderAll();
+  }
+
+  function stepView(delta) {
+    if (state.viewMode === 'year') {
+      stepYear(delta);
+    } else {
+      stepMonth(delta);
+    }
+  }
+
+  function setClassFlag(node, cls, on) {
+    if (!node) {
+      return;
+    }
+    var current = node.className || '';
+    var re = new RegExp('(^|\\s)' + cls + '(?=\\s|$)');
+    var has = re.test(current);
+    if (on && !has) {
+      node.className = trimStr(current + ' ' + cls);
+    } else if (!on && has) {
+      node.className = trimStr(current.replace(new RegExp('\\s*' + cls + '(?=\\s|$)', 'g'), ''));
+    }
+  }
+
+  function setHighlightCategory(category, on) {
+    state.highlights[category] = on;
+    var id = 'legend' + category.charAt(0).toUpperCase() + category.slice(1);
+    var btn = els[id];
+    if (btn) {
+      setClassFlag(btn, 'is-active', on);
+      btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+    }
+    setClassFlag(els.mainCard, 'is-quiet-' + category, !on);
+  }
+
+  function bindLegendButton(id, category) {
+    var btn = els[id];
+    if (!btn) {
+      return;
+    }
+    btn.addEventListener('click', function () {
+      var on = !state.highlights[category];
+      setHighlightCategory(category, on);
+      var label = btn.getAttribute('title') || category;
+      announce((on ? 'Show ' : 'Dim ') + label + ' highlights.');
+    }, false);
+  }
+
+  function toggleViewMode() {
+    if (state.viewMode === 'year') {
+      state.viewMode = 'month';
+      renderAll();
+      announce('Month view: ' + MONTHS[state.viewMonth] + ' ' + state.viewYear + '.');
+    } else {
+      state.viewMode = 'year';
+      renderAll();
+      announce('All months of ' + state.viewYear + '.');
+    }
+  }
+
+  function openMonthFromOverview(y, mIndex) {
+    var p = parseKey(state.selectedKey);
+    var day = Math.min(p.d, daysInMonth(y, mIndex + 1));
+    state.selectedKey = keyFromParts(y, mIndex + 1, day);
+    state.viewYear = y;
+    state.viewMonth = mIndex;
+    state.viewMode = 'month';
+    renderAll();
+    announce(MONTHS[mIndex] + ' ' + y + ' opened.');
   }
 
   /* ---------------------------------------------------------------
@@ -307,7 +393,24 @@
    * ------------------------------------------------------------- */
 
   function renderAll() {
+    var yearMode = state.viewMode === 'year';
+    setClassFlag(els.mainCard, 'is-year-view', yearMode);
+    setClassFlag(els.calendarPanel, 'is-year-view', yearMode);
+    if (yearMode) {
+      els.monthName.textContent = 'All months';
+      els.yearName.textContent = state.viewYear;
+      els.monthTitle.setAttribute('aria-label', 'All months of ' + state.viewYear);
+      setClassFlag(els.viewToggleBtn, 'is-year-view', true);
+      els.viewToggleBtn.setAttribute('aria-label', 'Show month view for ' + state.viewYear);
+      els.viewToggleBtn.setAttribute('title', 'Month view');
+      renderYearOverview();
+      return;
+    }
     els.monthName.textContent = MONTHS[state.viewMonth];
+    els.monthTitle.setAttribute('aria-label', MONTHS[state.viewMonth] + ' ' + state.viewYear);
+    setClassFlag(els.viewToggleBtn, 'is-year-view', false);
+    els.viewToggleBtn.setAttribute('aria-label', 'Show all months of ' + state.viewYear);
+    els.viewToggleBtn.setAttribute('title', 'Year view');
     els.yearName.textContent = state.viewYear;
     renderCalendar();
     renderDayPanel();
@@ -439,6 +542,9 @@
    * in JS because old iOS 9 Safari cannot resolve percentage heights inside
    * flexbox children, which otherwise leaves a gap under the last row. */
   function fitCalendar() {
+    if (state.viewMode === 'year') {
+      return;
+    }
     var wrap = els.calTable.parentNode;
     var head = els.calTable.tHead;
     var days = els.calBody.getElementsByTagName('button');
@@ -455,6 +561,142 @@
     }
   }
 
+  function renderYearOverview() {
+    var grid = els.yearWrap;
+    clearNode(grid);
+    var year = state.viewYear;
+    var weekdayHeads = ['M', 'T', 'W', 'T', 'F', 'S', 'S'];
+    var fragment = document.createDocumentFragment();
+    var m, i, w, c;
+
+    for (m = 0; m < 12; m++) {
+      var card = createEl('div', 'mini-month');
+      card.setAttribute('data-month', m);
+      var inner = createEl('div', 'mini-month-inner');
+
+      var head = createEl('button', 'mini-month-head', MONTHS[m]);
+      head.type = 'button';
+      head.setAttribute('aria-label', 'Open ' + MONTHS[m] + ' ' + year);
+      inner.appendChild(head);
+
+      var table = createEl('table', 'mini-cal');
+      table.setAttribute('aria-label', MONTHS[m] + ' ' + year);
+      var thead = document.createElement('thead');
+      var headRow = document.createElement('tr');
+      for (i = 0; i < 7; i++) {
+        var th = createEl('th', null, weekdayHeads[i]);
+        th.setAttribute('scope', 'col');
+        headRow.appendChild(th);
+      }
+      thead.appendChild(headRow);
+      table.appendChild(thead);
+
+      var tbody = document.createElement('tbody');
+      var firstDow = (new Date(year, m, 1, 12).getDay() + 6) % 7;
+      var totalDays = daysInMonth(year, m + 1);
+      for (w = 0; w < 6; w++) {
+        var tr = document.createElement('tr');
+        for (c = 0; c < 7; c++) {
+          var offset = w * 7 + c;
+          var dayNum = offset - firstDow + 1;
+          var td = document.createElement('td');
+          if (dayNum < 1 || dayNum > totalDays) {
+            td.className = 'mini-empty';
+            tr.appendChild(td);
+            continue;
+          }
+          var key = keyFromParts(year, m + 1, dayNum);
+          var lunar = Lunar.toLunar(year, m + 1, dayNum);
+          var festival = getFestival(key, lunar);
+          var pub = getPublicHoliday(key);
+          var school = getSchoolHoliday(key);
+          var dayEvents = eventsOn(key);
+          var isWeekend = c === 5 || c === 6;
+          var classes = ['mini-day'];
+          if (isWeekend) {
+            classes.push('is-weekend');
+          }
+          if (pub) {
+            classes.push('is-public');
+          }
+          if (school) {
+            classes.push('is-school');
+          }
+          if (key === state.todayKey) {
+            classes.push('is-today');
+          }
+          if (festival) {
+            classes.push('is-festival');
+          }
+          if (dayEvents.length) {
+            classes.push('has-events');
+          }
+          td.className = classes.join(' ');
+          td.setAttribute('data-date', key);
+
+          var desc = WEEKDAYS[dayOfWeek(key)] + ' ' + dayNum + ' ' + MONTHS[m] + ' ' + year;
+          if (pub) {
+            desc += ', ' + pub.name;
+          } else if (school) {
+            desc += ', ' + school.label;
+          }
+          if (festival) {
+            desc += ', ' + festival.en;
+          }
+          if (dayEvents.length) {
+            desc += ', ' + dayEvents.length + (dayEvents.length === 1 ? ' event' : ' events');
+          }
+          td.setAttribute('title', desc);
+          td.appendChild(createEl('span', 'mini-num', dayNum));
+
+          if (festival || dayEvents.length) {
+            var dots = createEl('span', 'mini-dots');
+            dots.setAttribute('aria-hidden', 'true');
+            if (festival) {
+              dots.appendChild(createEl('i', 'mini-dot mini-dot-festival'));
+            }
+            if (dayEvents.length) {
+              dots.appendChild(createEl('i', 'mini-dot mini-dot-event'));
+            }
+            td.appendChild(dots);
+          }
+          tr.appendChild(td);
+        }
+        tbody.appendChild(tr);
+      }
+      table.appendChild(tbody);
+      inner.appendChild(table);
+      card.appendChild(inner);
+      fragment.appendChild(card);
+    }
+    grid.appendChild(fragment);
+  }
+
+  function dayOffsetFromToday(key) {
+    var p = parseKey(key);
+    var t = parseKey(state.todayKey);
+    var target = Date.UTC(p.y, p.m - 1, p.d);
+    var today = Date.UTC(t.y, t.m - 1, t.d);
+    return Math.round((target - today) / 86400000);
+  }
+
+  function relativeDayLabel(key) {
+    var offset = dayOffsetFromToday(key);
+    if (offset === 0) {
+      return 'Today';
+    }
+    if (offset === 1) {
+      return 'Tomorrow';
+    }
+    if (offset === -1) {
+      return 'Yesterday';
+    }
+    if (offset > 1) {
+      return offset + ' days ahead';
+    }
+    return (-offset) + ' days ago';
+  }
+
   function renderDayPanel() {
     var key = state.selectedKey;
     var p = parseKey(key);
@@ -462,7 +704,7 @@
     var festival = getFestival(key, lunar);
     var pub = getPublicHoliday(key);
 
-    els.dayEyebrow.textContent = key === state.todayKey ? 'Today' : 'Selected day';
+    els.dayEyebrow.textContent = relativeDayLabel(key);
 
     els.selNum.textContent = p.d;
     els.selWeekday.textContent = WEEKDAYS[dayOfWeek(key)];
@@ -805,6 +1047,27 @@
     focusSelectedDay();
   }
 
+  function onYearClick(e) {
+    var target = e.target || e.srcElement;
+    var card = closestByClass(target, 'mini-month', els.yearWrap);
+    if (!card) {
+      return;
+    }
+    var dayEl = closestByAttr(target, 'data-date', card);
+    if (dayEl) {
+      var key = dayEl.getAttribute('data-date');
+      state.viewMode = 'month';
+      goToDate(key);
+      announce('Opened ' + formatFullDate(key) + '.');
+      return;
+    }
+    var m = parseInt(card.getAttribute('data-month'), 10);
+    if (isNaN(m) || m < 0 || m > 11) {
+      return;
+    }
+    openMonthFromOverview(state.viewYear, m);
+  }
+
   function onDayEventsClick(e) {
     var target = e.target || e.srcElement;
     var btn = closestByAttr(target, 'data-event-id', els.dayEvents);
@@ -843,7 +1106,7 @@
       var elapsed = (new Date()).getTime() - start.time;
       if (elapsed < 700 && Math.abs(dx) > 70 && Math.abs(dy) < 50 && Math.abs(dx) > Math.abs(dy) * 1.5) {
         suppressClickUntil = (new Date()).getTime() + 450;
-        stepMonth(dx < 0 ? 1 : -1);
+        stepView(dx < 0 ? 1 : -1);
       }
     }, false);
 
@@ -957,8 +1220,9 @@
 
   function cacheElements() {
     var ids = [
-      'calendarPanel', 'prevBtn', 'nextBtn',
-      'monthName', 'yearName', 'todayBtn', 'calTable', 'calBody', 'dayEyebrow', 'selNum', 'selWeekday',
+      'mainCard', 'calendarPanel', 'prevBtn', 'nextBtn', 'viewToggleBtn', 'yearWrap',
+      'legendPublic', 'legendSchool', 'legendLunar', 'legendEvent',
+      'monthTitle', 'monthName', 'yearName', 'todayBtn', 'calTable', 'calBody', 'dayEyebrow', 'selNum', 'selWeekday',
       'selMonthYear', 'selLunar', 'selLunarCn', 'selTags', 'addForDayBtn', 'dayEvents',
       'eventModal', 'eventModalTitle', 'eventModalClose', 'eventForm', 'eventTitle', 'eventDate',
       'dateHint', 'formError', 'deleteEventBtn', 'cancelEventBtn', 'saveEventBtn',
@@ -971,9 +1235,15 @@
   }
 
   function bindEvents() {
-    els.prevBtn.addEventListener('click', function () { stepMonth(-1); }, false);
-    els.nextBtn.addEventListener('click', function () { stepMonth(1); }, false);
+    els.prevBtn.addEventListener('click', function () { stepView(-1); }, false);
+    els.nextBtn.addEventListener('click', function () { stepView(1); }, false);
     els.todayBtn.addEventListener('click', goToday, false);
+    els.viewToggleBtn.addEventListener('click', toggleViewMode, false);
+    bindLegendButton('legendPublic', 'public');
+    bindLegendButton('legendSchool', 'school');
+    bindLegendButton('legendLunar', 'lunar');
+    bindLegendButton('legendEvent', 'event');
+    els.yearWrap.addEventListener('click', onYearClick, false);
     els.addForDayBtn.addEventListener('click', function () {
       openEventModal(null, state.selectedKey);
     }, false);

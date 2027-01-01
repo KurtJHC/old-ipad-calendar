@@ -9,7 +9,8 @@ A calm, low-power calendar web app for an old iPad stuck on **iOS 9.3.5 (Safari 
 - **One simple block** with:
   - a **Today** panel (or selected day) showing the date, Chinese lunar day, and a public holiday or festival tag;
   - **Events** for that day, with add, edit and delete;
-  - a **month grid** (Monday-first, 6 rows) with public holidays, school holidays, lunar dates/festivals and an event dot.
+  - a **month grid** (Monday-first, 6 rows) with public holidays, school holidays, lunar dates/festivals and an event dot;
+  - a **year overview** (toolbar **Year** / **Month** toggle) showing all 12 months of the year with public holidays, school holidays, today, lunar festivals and events highlighted. Tap a day to open it, or tap a month card to open that month.
 - **NSW public holidays** for 2027 and 2028.
 - **NSW school holidays**, Eastern division, for the 2027 and 2028 school years (including the summer boundary ranges that fall in December 2026 and January 2029).
 - **Chinese lunar calendar** 1900–2100 with lunar dates on each day and festivals marked: Chinese New Year, Lunar New Year's Eve, Lantern Festival, Qingming, Dragon Boat, Qixi, Mid-Autumn, Double Ninth and Laba.

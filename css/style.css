@@ -1,5 +1,7 @@
 /*
- * NSW Calendar — styles written for iOS 9.3.5 Safari.
+ * NSW Calendar — Wabi-Sabi / MUJI styling: warm paper, ink, one muted
+ * clay accent, hairline rules, square corners, no shadows, flat washes.
+ * Styles written for iOS 9.3.5 Safari.
  * No CSS variables, no grid, no flex gap, no clamp(). Flexbox includes
  * -webkit- prefixes and key layout falls back to block on narrow screens.
  */
@@ -18,9 +20,9 @@ body {
   margin: 0;
   height: 100%;
   min-height: 100%;
-  background: #f1eee6;
-  color: #20231f;
-  font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", "PingFang SC", "Hiragino Sans GB", "Heiti SC", "Microsoft YaHei", Arial, sans-serif;
+  background: #f3f0e9;
+  color: #33302b;
+  font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, system-ui, "Segoe UI", Roboto, "Helvetica Neue", "PingFang SC", "Hiragino Sans GB", "Heiti SC", "Microsoft YaHei", Arial, sans-serif;
   font-size: 15px;
   line-height: 1.45;
   -webkit-font-smoothing: antialiased;
@@ -32,7 +34,7 @@ body.modal-open {
 
 button {
   font-family: inherit;
-  -webkit-tap-highlight-color: rgba(29, 92, 75, 0.14);
+  -webkit-tap-highlight-color: rgba(51, 48, 43, 0.10);
 }
 
 button:focus {
@@ -40,7 +42,7 @@ button:focus {
 }
 
 a {
-  -webkit-tap-highlight-color: rgba(29, 92, 75, 0.14);
+  -webkit-tap-highlight-color: rgba(51, 48, 43, 0.10);
 }
 
 .sr-only {
@@ -79,7 +81,7 @@ a {
   margin: 0;
   padding: 0 16px;
   border: 1px solid transparent;
-  border-radius: 10px;
+  border-radius: 2px;
   font-family: inherit;
   font-size: 13.5px;
   font-weight: 700;
@@ -92,32 +94,68 @@ a {
 }
 
 .btn-primary {
-  background: #1d5c4b;
-  border-color: #1d5c4b;
-  color: #fffdf8;
+  background: #9c5a46;
+  border-color: #9c5a46;
+  color: #fdfcf9;
 }
 
 .btn-primary:active {
-  background: #164638;
-  border-color: #164638;
+  background: #85503f;
+  border-color: #85503f;
 }
 
 .btn-ghost {
-  background: #fffdf8;
-  border-color: #d6d0c2;
-  color: #3c4038;
+  background: #fdfcf9;
+  border-color: #cfc9ba;
+  color: #6f6a60;
 }
 
 .btn-ghost:active {
-  background: #f0ece2;
+  background: #eae6db;
 }
 
 .btn-small {
   height: 30px;
   padding: 0 11px;
-  border-radius: 8px;
+  border-radius: 2px;
   font-size: 12px;
   line-height: 28px;
+}
+
+.btn-icon {
+  display: -webkit-box;
+  display: -webkit-flex;
+  display: flex;
+  -webkit-box-align: center;
+  -webkit-align-items: center;
+  align-items: center;
+  -webkit-box-pack: center;
+  -webkit-justify-content: center;
+  justify-content: center;
+  width: 30px;
+  padding: 0;
+}
+
+.btn-icon svg {
+  display: block;
+  width: 16px;
+  height: 16px;
+}
+
+.view-toggle .view-icon {
+  display: none;
+}
+
+.view-toggle .view-icon-year {
+  display: block;
+}
+
+.view-toggle.is-year-view .view-icon-year {
+  display: none;
+}
+
+.view-toggle.is-year-view .view-icon-month {
+  display: block;
 }
 
 .btn-danger {
@@ -125,7 +163,7 @@ a {
   padding: 0 8px;
   background: transparent;
   border-color: transparent;
-  color: #a63a2e;
+  color: #8f5540;
 }
 
 .btn-danger.is-visible {
@@ -137,8 +175,8 @@ a {
 .link-btn:focus,
 .close-btn:focus,
 .event-row:focus {
-  -webkit-box-shadow: 0 0 0 2px rgba(29, 92, 75, 0.35);
-  box-shadow: 0 0 0 2px rgba(29, 92, 75, 0.35);
+  -webkit-box-shadow: 0 0 0 2px rgba(51, 48, 43, 0.45);
+  box-shadow: 0 0 0 2px rgba(51, 48, 43, 0.45);
 }
 
 /* ------------------------------------------------------------------
@@ -146,7 +184,7 @@ a {
  * ---------------------------------------------------------------- */
 
 .card {
-  background: #fffdf8;
+  background: #fdfcf9;
 }
 
 .layout {
@@ -180,7 +218,7 @@ a {
   -webkit-flex: 0 0 240px;
   flex: 0 0 240px;
   min-width: 0;
-  border-right: 1px solid #ebe5d8;
+  border-right: 1px solid #e4ded2;
 }
 
 .today-panel {
@@ -189,7 +227,7 @@ a {
   flex: 0 0 auto;
   min-width: 0;
   padding: 13px 15px 11px;
-  border-bottom: 1px solid #ebe5d8;
+  border-bottom: 1px solid #e4ded2;
 }
 
 .events-panel {
@@ -198,12 +236,12 @@ a {
   flex: 1 1 auto;
   min-width: 0;
   padding: 11px 15px 13px;
-  background: #fdfbf6;
+  background: #f7f4ee;
 }
 
 .eyebrow {
   margin: 0 0 4px;
-  color: #1d5c4b;
+  color: #9c5a46;
   font-size: 10px;
   font-weight: 700;
   line-height: 1.3;
@@ -223,7 +261,7 @@ a {
   -webkit-flex: 1 1 auto;
   flex: 1 1 auto;
   min-width: 0;
-  padding: 8px 12px 8px;
+  padding: 8px 0;
 }
 
 /* ------------------------------------------------------------------
@@ -241,6 +279,10 @@ a {
   padding: 0 2px;
 }
 
+.cal-toolbar .btn {
+  margin-left: 4px;
+}
+
 .nav-btn {
   position: relative;
   display: block;
@@ -253,14 +295,14 @@ a {
   padding: 0;
   -webkit-appearance: none;
   appearance: none;
-  border: 1px solid #d8d2c4;
+  border: 1px solid #cfc9ba;
   border-radius: 50%;
-  background: #fffdf8;
+  background: #fdfcf9;
   cursor: pointer;
 }
 
 .nav-btn:active {
-  background: #eee9de;
+  background: #eae6db;
 }
 
 .chev {
@@ -271,8 +313,8 @@ a {
   width: 7px;
   height: 7px;
   margin-top: -4px;
-  border-left: 1.5px solid #2d3a33;
-  border-bottom: 1.5px solid #2d3a33;
+  border-left: 1.5px solid #4a463f;
+  border-bottom: 1.5px solid #4a463f;
 }
 
 .chev-left {
@@ -289,17 +331,17 @@ a {
 
 .month-title {
   margin: 0 7px;
-  color: #20231f;
-  font-family: Georgia, "Times New Roman", "Songti SC", serif;
-  font-size: 19px;
-  font-weight: 400;
-  line-height: 1.1;
+  color: #33302b;
+  font-family: inherit;
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 1.15;
   letter-spacing: -0.015em;
   white-space: nowrap;
 }
 
 .month-title .year {
-  color: #8b8578;
+  color: #a39d8f;
 }
 
 .toolbar-spacer {
@@ -309,57 +351,88 @@ a {
 }
 
 .legend {
-  margin: 4px 2px 5px;
-  color: #7a756a;
-  font-size: 10px;
-  line-height: 1.3;
+  display: -webkit-box;
+  display: -webkit-flex;
+  display: flex;
+  -webkit-box-align: center;
+  -webkit-align-items: center;
+  align-items: center;
+  margin-right: 6px;
+  line-height: 0;
 }
 
 .legend-item {
-  display: inline-block;
-  margin-right: 12px;
-  white-space: nowrap;
+  display: -webkit-box;
+  display: -webkit-flex;
+  display: flex;
+  -webkit-box-align: center;
+  -webkit-align-items: center;
+  align-items: center;
+  -webkit-box-pack: center;
+  -webkit-justify-content: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  margin: 0 2px 0 0;
+  padding: 0;
+  -webkit-appearance: none;
+  appearance: none;
+  border: 1px solid currentColor;
+  border-radius: 3px;
+  background: transparent;
+  cursor: pointer;
+  opacity: 0.32;
 }
 
 .legend-item:last-child {
   margin-right: 0;
 }
 
-.swatch {
-  display: inline-block;
-  width: 10px;
-  height: 10px;
-  margin-right: 4px;
-  border-radius: 3px;
-  vertical-align: -1px;
+.legend-item.is-active {
+  opacity: 1;
 }
 
-.swatch-public {
-  background: #f4ded9;
-  border: 1px solid #e3bdb5;
+.legend-public {
+  color: #b8462d;
 }
 
-.swatch-school {
-  background: #fbe3ab;
-  border: 1px solid #d7a33f;
+.legend-school {
+  color: #b88422;
 }
 
-.swatch-lunar {
-  width: 7px;
-  height: 7px;
-  margin-right: 5px;
-  border-radius: 50%;
-  background: #b58a2a;
-  vertical-align: 0;
+.legend-lunar {
+  color: #7a5f86;
 }
 
-.swatch-event {
-  width: 7px;
-  height: 7px;
-  margin-right: 5px;
-  border-radius: 50%;
-  background: #2d7a64;
-  vertical-align: 0;
+.legend-event {
+  color: #7f9074;
+}
+
+.legend-public.is-active {
+  background: #f9dcd1;
+}
+
+.legend-school.is-active {
+  background: #fbe9bf;
+}
+
+.legend-lunar.is-active {
+  background: #efe8f2;
+}
+
+.legend-event.is-active {
+  background: #e8eee3;
+}
+
+.legend-icon {
+  display: block;
+  width: 18px;
+  height: 18px;
+  pointer-events: none;
+}
+
+.legend-item.is-active .legend-icon {
+  stroke-width: 2.1;
 }
 
 .cal-wrap {
@@ -367,9 +440,9 @@ a {
   -webkit-flex: 1 1 auto;
   flex: 1 1 auto;
   min-height: 0;
-  background: #fffdf8;
-  border: 1px solid #e2dccf;
-  border-radius: 10px;
+  background: #fdfcf9;
+  border: 0;
+  border-radius: 0;
   overflow: hidden;
 }
 
@@ -383,11 +456,11 @@ a {
 .cal th {
   height: 25px;
   padding: 0;
-  background: #faf7f0;
+  background: #f8f6f1;
   border-bottom: 0;
-  -webkit-box-shadow: inset 0 -1px 0 #e2dccf;
-  box-shadow: inset 0 -1px 0 #e2dccf;
-  color: #817c70;
+  -webkit-box-shadow: inset 0 -1px 0 #ddd8cb;
+  box-shadow: inset 0 -1px 0 #ddd8cb;
+  color: #97917f;
   font-size: 10px;
   font-weight: 700;
   line-height: 25px;
@@ -399,11 +472,11 @@ a {
 .cal td {
   margin: 0;
   padding: 0;
-  background: #fffdf8;
-  border-right: 1px solid #ebe5d8;
+  background: #fdfcf9;
+  border-right: 1px solid #e4ded2;
   border-bottom: 0;
-  -webkit-box-shadow: inset 0 -1px 0 #ebe5d8;
-  box-shadow: inset 0 -1px 0 #ebe5d8;
+  -webkit-box-shadow: inset 0 -1px 0 #e4ded2;
+  box-shadow: inset 0 -1px 0 #e4ded2;
   vertical-align: top;
 }
 
@@ -428,8 +501,8 @@ a {
   appearance: none;
   border: 0;
   border-radius: 0;
-  background: #fffdf8;
-  color: #20231f;
+  background: #fdfcf9;
+  color: #33302b;
   font-family: inherit;
   text-align: left;
   cursor: pointer;
@@ -438,25 +511,25 @@ a {
 }
 
 .day.is-school {
-  background: #fce6b6;
+  background: #fbe9bf;
 }
 
 .day.is-public {
-  background: #fbefec;
+  background: #f9dcd1;
 }
 
 .day.is-outside {
-  background: #faf8f2;
+  background: #f7f4ee;
 }
 
 .day.is-selected {
-  -webkit-box-shadow: inset 0 0 0 2px #1d5c4b;
-  box-shadow: inset 0 0 0 2px #1d5c4b;
+  -webkit-box-shadow: inset 0 0 0 2px #9c5a46;
+  box-shadow: inset 0 0 0 2px #9c5a46;
 }
 
 .day:focus {
-  -webkit-box-shadow: inset 0 0 0 2px #1d5c4b;
-  box-shadow: inset 0 0 0 2px #1d5c4b;
+  -webkit-box-shadow: inset 0 0 0 2px #9c5a46;
+  box-shadow: inset 0 0 0 2px #9c5a46;
 }
 
 .day-head {
@@ -469,8 +542,8 @@ a {
   display: inline-block;
   min-width: 32px;
   height: 32px;
-  color: #242822;
-  font-family: Georgia, "Times New Roman", serif;
+  color: #33302b;
+  font-family: inherit;
   font-size: 19px;
   font-weight: 700;
   line-height: 32px;
@@ -479,25 +552,29 @@ a {
 }
 
 .day.is-weekend .num {
-  color: #68655d;
+  color: #77746c;
+}
+
+.day.is-school .num {
+  color: #7a5510;
 }
 
 .day.is-public .num {
-  color: #9b372c;
+  color: #a33a23;
 }
 
 .day.is-selected .num {
-  color: #1d5c4b;
+  color: #9c5a46;
 }
 
 .day.is-outside .num {
-  color: #b9b3a7;
+  color: #c6c1b4;
   font-weight: 400;
 }
 
 .day.is-today .num {
-  background: #1d5c4b;
-  color: #fffdf8;
+  background: #9c5a46;
+  color: #fdfcf9;
 }
 
 .event-dot {
@@ -507,14 +584,14 @@ a {
   height: 7px;
   margin: 9px 1px 0 0;
   border-radius: 50%;
-  background: #2d7a64;
+  background: #8a957f;
 }
 
 .holiday-label {
   display: block;
   margin-top: 1px;
   overflow: hidden;
-  color: #9b372c;
+  color: #a33a23;
   font-size: 9.5px;
   font-weight: 700;
   line-height: 1.25;
@@ -530,7 +607,7 @@ a {
   bottom: 5px;
   display: block;
   overflow: hidden;
-  color: #8b8578;
+  color: #a39d8f;
   font-size: 9.5px;
   line-height: 1.25;
   letter-spacing: 0.01em;
@@ -539,8 +616,164 @@ a {
 }
 
 .lunar.is-festival-label {
-  color: #9a6b16;
+  color: #7a5f86;
   font-weight: 700;
+}
+
+/* ------------------------------------------------------------------
+ * Year overview: all 12 months with holidays highlighted
+ * ---------------------------------------------------------------- */
+
+.main-card .year-wrap {
+  display: none;
+}
+
+.main-card.is-year-view .today-block {
+  display: none;
+}
+
+.main-card.is-year-view .cal-wrap {
+  display: none;
+}
+
+.main-card.is-year-view .year-wrap {
+  display: block;
+  -webkit-box-flex: 1;
+  -webkit-flex: 1 1 auto;
+  flex: 1 1 auto;
+  min-height: 0;
+  padding: 10px 4px 4px;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  font-size: 0;
+}
+
+.mini-month {
+  display: inline-block;
+  width: 25%;
+  padding: 0 12px 20px;
+  vertical-align: top;
+  font-size: 13px;
+  text-align: left;
+  cursor: pointer;
+}
+
+.mini-month-inner {
+  padding: 11px 0 0;
+  border-top: 1px solid #ddd8cb;
+  background: transparent;
+}
+
+.mini-month-head {
+  display: block;
+  width: 100%;
+  margin: 0 0 5px;
+  padding: 0;
+  -webkit-appearance: none;
+  appearance: none;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: #33302b;
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+  text-align: left;
+  cursor: pointer;
+}
+
+.mini-month-head:focus {
+  -webkit-box-shadow: 0 0 0 2px rgba(51, 48, 43, 0.45);
+  box-shadow: 0 0 0 2px rgba(51, 48, 43, 0.45);
+}
+
+.mini-cal {
+  width: 100%;
+  margin: 0;
+  border-collapse: separate;
+  border-spacing: 1px;
+  table-layout: fixed;
+}
+
+.mini-cal th {
+  height: 13px;
+  padding: 0 0 3px;
+  color: #b3aea1;
+  font-size: 8px;
+  font-weight: 600;
+  line-height: 13px;
+  letter-spacing: 0.04em;
+  text-align: center;
+}
+
+.mini-cal td {
+  position: relative;
+  height: 22px;
+  padding: 0;
+  border-radius: 2px;
+  background: transparent;
+  color: #57534b;
+  font-size: 10.5px;
+  line-height: 22px;
+  text-align: center;
+  vertical-align: middle;
+}
+
+.mini-cal td.mini-empty {
+  background: transparent;
+}
+
+.mini-day.is-weekend {
+  color: #a39d8f;
+}
+
+.mini-day.is-school {
+  background: #fbe9bf;
+  color: #7a5510;
+}
+
+.mini-day.is-public {
+  background: #f9dcd1;
+  color: #a33a23;
+  font-weight: 600;
+}
+
+.mini-day.is-today {
+  background: #9c5a46;
+  color: #fdfcf9;
+  font-weight: 700;
+}
+
+.mini-dots {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 3px;
+  line-height: 0;
+  text-align: center;
+}
+
+.mini-dot {
+  display: inline-block;
+  width: 3px;
+  height: 3px;
+  margin: 0 1px;
+  border-radius: 50%;
+  vertical-align: top;
+}
+
+.mini-dot-festival {
+  background: #7a5f86;
+}
+
+.mini-dot-event {
+  background: #8a957f;
+}
+
+.mini-day.is-today .mini-dot {
+  background: #fdfcf9;
 }
 
 /* ------------------------------------------------------------------
@@ -564,10 +797,10 @@ a {
   -webkit-flex: 0 0 54px;
   flex: 0 0 54px;
   width: 54px;
-  color: #1d5c4b;
-  font-family: Georgia, "Times New Roman", serif;
+  color: #9c5a46;
+  font-family: inherit;
   font-size: 42px;
-  font-weight: 400;
+  font-weight: 300;
   line-height: 1;
   letter-spacing: -0.03em;
 }
@@ -577,47 +810,60 @@ a {
   min-width: 0;
 }
 
-.selected-weekday {
+.selected-monthyear {
   display: block;
-  color: #1d5c4b;
+  color: #33302b;
+  font-family: inherit;
+  font-size: 17px;
+  font-weight: 600;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
+.selected-sub {
+  display: block;
+  margin-top: 3px;
+  line-height: 1.35;
+  white-space: nowrap;
+}
+
+.selected-weekday {
+  display: inline;
+  color: #9c5a46;
   font-size: 10.5px;
   font-weight: 700;
-  line-height: 1.3;
+  line-height: 1.35;
   letter-spacing: 0.1em;
   text-transform: uppercase;
 }
 
-.selected-monthyear {
-  display: block;
-  margin-top: 2px;
-  color: #22261f;
-  font-family: Georgia, "Times New Roman", serif;
-  font-size: 18px;
-  font-weight: 400;
-  line-height: 1.25;
-  white-space: nowrap;
+.lunar-detail {
+  display: inline;
+  margin: 0 0 0 6px;
+  color: #8a8579;
+  font-size: 11.5px;
+  line-height: 1.35;
 }
 
-.lunar-detail {
-  margin: 8px 0 0;
-  color: #777268;
-  font-size: 12px;
-  line-height: 1.45;
+.lunar-detail:before {
+  content: "\00b7";
+  margin-right: 6px;
+  color: #b3aea1;
 }
 
 .lunar-cn {
-  display: inline-block;
-  margin-right: 6px;
-  color: #2b2f28;
-  font-size: 14px;
+  display: inline;
+  margin: 0;
+  color: #33302b;
+  font-size: 12.5px;
   font-weight: 600;
-  line-height: 1.3;
+  line-height: 1.35;
   letter-spacing: 0.02em;
-  vertical-align: -1px;
+  vertical-align: 0;
 }
 
 .tags {
-  margin-top: 8px;
+  margin-top: 9px;
 }
 
 .tags:empty {
@@ -625,9 +871,12 @@ a {
 }
 
 .tag {
-  margin-top: 4px;
-  padding: 5px 8px;
-  border-radius: 8px;
+  margin-top: 5px;
+  padding: 6px 9px;
+  border-left: 3px solid #cfc9ba;
+  border-radius: 3px;
+  background: #f4f0e7;
+  color: #57534b;
   font-size: 11.5px;
   font-weight: 600;
   line-height: 1.4;
@@ -638,13 +887,15 @@ a {
 }
 
 .tag-public {
-  background: #f9e8e4;
-  color: #8f2f25;
+  background: #f9dcd1;
+  border-left-color: #b8462d;
+  color: #96351f;
 }
 
 .tag-festival {
-  background: #f5eedf;
-  color: #71551a;
+  background: #efe8f2;
+  border-left-color: #7c6486;
+  color: #5f486c;
 }
 
 .events-head {
@@ -662,7 +913,7 @@ a {
 
 .section-title {
   margin: 0 0 8px;
-  color: #7e796e;
+  color: #8a8579;
   font-size: 10.5px;
   font-weight: 700;
   line-height: 1.3;
@@ -680,9 +931,9 @@ a {
   margin: 0;
   padding: 6px 0;
   border: 0;
-  border-radius: 4px;
+  border-radius: 1px;
   background: transparent;
-  color: #1d5c4b;
+  color: #9c5a46;
   font-family: inherit;
   font-size: 12.5px;
   font-weight: 700;
@@ -692,22 +943,33 @@ a {
 }
 
 .add-link {
-  padding: 4px 9px;
-  border: 1px solid #cfd8d2;
-  border-radius: 6px;
-  background: #fffdf8;
-  font-size: 11px;
-  line-height: 1.2;
+  display: -webkit-box;
+  display: -webkit-flex;
+  display: flex;
+  -webkit-box-align: center;
+  -webkit-align-items: center;
+  align-items: center;
+  -webkit-box-pack: center;
+  -webkit-justify-content: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  padding: 0;
+  border: 1px solid #d0cabb;
+  border-radius: 2px;
+  background: #fdfcf9;
+  line-height: 1;
   text-decoration: none;
 }
 
-.add-link span {
-  display: inline-block;
-  margin-right: 2px;
-  font-size: 14px;
-  font-weight: 400;
-  line-height: 1;
-  vertical-align: -1px;
+.add-link .add-icon {
+  display: block;
+  width: 14px;
+  height: 14px;
+  margin: 0;
+  font-size: inherit;
+  font-weight: inherit;
+  vertical-align: 0;
 }
 
 .event-list {
@@ -719,10 +981,10 @@ a {
 .event-list .empty {
   margin: 2px 0 0;
   padding: 12px 13px;
-  border: 1px dashed #ded7c8;
-  border-radius: 9px;
-  background: #fbf9f3;
-  color: #8a857a;
+  border: 1px dashed #ddd8cb;
+  border-radius: 2px;
+  background: #f7f4ee;
+  color: #a39d8f;
   font-size: 12.5px;
   line-height: 1.5;
 }
@@ -734,9 +996,9 @@ a {
   padding: 8px 10px;
   -webkit-appearance: none;
   appearance: none;
-  border: 1px solid #e8e2d5;
-  border-radius: 9px;
-  background: #f8f5ee;
+  border: 1px solid #e0dacb;
+  border-radius: 2px;
+  background: #f8f6f1;
   color: inherit;
   font-family: inherit;
   text-align: left;
@@ -748,7 +1010,7 @@ a {
 }
 
 .event-row:active {
-  background: #f1ece1;
+  background: #f0ece2;
 }
 
 .event-row-dot {
@@ -757,7 +1019,7 @@ a {
   height: 7px;
   margin: 6px 9px 0 0;
   border-radius: 50%;
-  background: #2d7a64;
+  background: #8a957f;
 }
 
 .event-row-text {
@@ -767,7 +1029,7 @@ a {
 
 .event-row-title {
   display: block;
-  color: #22261f;
+  color: #33302b;
   font-size: 13.5px;
   font-weight: 700;
   line-height: 1.35;
@@ -790,7 +1052,7 @@ a {
   padding: 18px 14px 28px;
   overflow-y: auto;
   -webkit-overflow-scrolling: touch;
-  background: rgba(25, 29, 25, 0.5);
+  background: rgba(51, 48, 43, 0.38);
 }
 
 .modal-backdrop.is-open {
@@ -802,10 +1064,10 @@ a {
   max-width: 430px;
   margin: 7vh auto 20px;
   padding: 18px 20px;
-  background: #fffdf8;
-  border: 1px solid #d5cfbf;
-  border-radius: 15px;
-  box-shadow: 0 18px 46px rgba(15, 20, 16, 0.28);
+  background: #fdfcf9;
+  border: 1px solid #c9c3b4;
+  border-radius: 2px;
+  box-shadow: none;
   -webkit-box-sizing: border-box;
   box-sizing: border-box;
 }
@@ -825,8 +1087,8 @@ a {
 
 .modal-head h2 {
   margin: 0;
-  color: #20231f;
-  font-family: Georgia, "Times New Roman", serif;
+  color: #33302b;
+  font-family: inherit;
   font-size: 24px;
   font-weight: 700;
   line-height: 1.2;
@@ -846,7 +1108,7 @@ a {
   border: 0;
   border-radius: 50%;
   background: transparent;
-  color: #7b766c;
+  color: #8a8579;
   font-family: inherit;
   font-size: 26px;
   font-weight: 400;
@@ -856,13 +1118,13 @@ a {
 }
 
 .close-btn:active {
-  background: #f0ece2;
+  background: #eae6db;
 }
 
 .field-label {
   display: block;
   margin: 13px 0 6px;
-  color: #777268;
+  color: #8a8579;
   font-size: 10.5px;
   font-weight: 700;
   line-height: 1.3;
@@ -879,10 +1141,10 @@ a {
   padding: 10px 12px;
   -webkit-appearance: none;
   appearance: none;
-  border: 1px solid #cdc6b6;
-  border-radius: 9px;
-  background: #ffffff;
-  color: #20231f;
+  border: 1px solid #c4bda9;
+  border-radius: 2px;
+  background: #fdfcf9;
+  color: #33302b;
   font-family: inherit;
   font-size: 16px;
   line-height: normal;
@@ -891,22 +1153,22 @@ a {
 }
 
 .field-input:focus {
-  border-color: #1d5c4b;
+  border-color: #9c5a46;
   outline: none;
-  -webkit-box-shadow: 0 0 0 3px rgba(29, 92, 75, 0.14);
-  box-shadow: 0 0 0 3px rgba(29, 92, 75, 0.14);
+  -webkit-box-shadow: 0 0 0 3px rgba(51, 48, 43, 0.10);
+  box-shadow: 0 0 0 3px rgba(51, 48, 43, 0.10);
 }
 
 .field-hint {
   margin: 5px 0 0;
-  color: #8a857a;
+  color: #a39d8f;
   font-size: 11px;
   line-height: 1.35;
 }
 
 .form-error {
   margin: 10px 0 0;
-  color: #a63a2e;
+  color: #8f5540;
   font-size: 12.5px;
   font-weight: 600;
   line-height: 1.4;
@@ -956,10 +1218,10 @@ a {
   -webkit-transform: translateX(-50%);
   transform: translateX(-50%);
   padding: 7px 7px 7px 15px;
-  border-radius: 999px;
-  background: #20231f;
-  color: #fffdf8;
-  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25);
+  border-radius: 2px;
+  background: #33302b;
+  color: #fdfcf9;
+  box-shadow: none;
   font-size: 12.5px;
   font-weight: 600;
   line-height: 1.2;
@@ -976,9 +1238,9 @@ a {
   -webkit-appearance: none;
   appearance: none;
   border: 0;
-  border-radius: 999px;
-  background: #d7b76e;
-  color: #20231f;
+  border-radius: 2px;
+  background: #9c5a46;
+  color: #33302b;
   font-family: inherit;
   font-size: 12px;
   font-weight: 700;
@@ -990,10 +1252,10 @@ a {
   margin: 20px auto;
   max-width: 420px;
   padding: 14px 16px;
-  border: 1px solid #e3bdb5;
-  border-radius: 10px;
-  background: #fbefec;
-  color: #8f2f25;
+  border: 1px solid #ded0c4;
+  border-radius: 2px;
+  background: #f4ede8;
+  color: #8f5540;
   font-size: 14px;
   line-height: 1.5;
   text-align: center;
@@ -1005,36 +1267,44 @@ a {
 
 @media (hover: hover) {
   .btn-primary:hover {
-    background: #184c3e;
-    border-color: #184c3e;
+    background: #85503f;
+    border-color: #85503f;
   }
 
   .btn-ghost:hover {
-    background: #f5f1e8;
+    background: #f3f0e9;
   }
 
   .nav-btn:hover {
-    background: #f7f3ea;
+    background: #f3f0e9;
   }
 
   .day:hover {
-    background: #f7f3ea;
+    background: #f3f0e9;
   }
 
   .day.is-school:hover {
-    background: #f7dc9d;
+    background: #f5dfa9;
   }
 
   .day.is-public:hover {
-    background: #f8e7e2;
+    background: #f3cdbf;
   }
 
   .day.is-outside:hover {
-    background: #f4f0e6;
+    background: #f3f0e9;
   }
 
   .event-row:hover {
-    background: #f1ece1;
+    background: #f0ece2;
+  }
+
+  .mini-month:hover .mini-month-inner {
+    border-top-color: #9c5a46;
+  }
+
+  .mini-month-head:hover {
+    color: #9c5a46;
   }
 }
 
@@ -1058,7 +1328,11 @@ a {
   }
 
   .calendar-section {
-    padding: 8px 10px 8px;
+    padding: 8px 0;
+  }
+
+  .mini-month {
+    width: 33.333%;
   }
 }
 
@@ -1083,33 +1357,44 @@ a {
   }
 
   .selected-num {
+    display: block;
     -webkit-flex: none;
     flex: none;
     width: auto;
-    font-size: 32px;
+    font-size: 30px;
     line-height: 1;
   }
 
-  .selected-weekday {
-    margin-top: 3px;
-    font-size: 8.5px;
-    letter-spacing: 0.06em;
+  .selected-meta {
+    margin-top: 2px;
   }
 
   .selected-monthyear {
-    margin-top: 0;
     font-size: 12.5px;
     white-space: normal;
   }
 
+  .selected-sub {
+    margin-top: 1px;
+    white-space: normal;
+  }
+
+  .selected-weekday {
+    font-size: 8.5px;
+    letter-spacing: 0.06em;
+  }
+
   .lunar-detail {
-    margin-top: 4px;
-    font-size: 10px;
+    margin-left: 4px;
+    font-size: 9.5px;
+  }
+
+  .lunar-detail:before {
+    margin-right: 4px;
   }
 
   .lunar-cn {
-    margin-right: 0;
-    font-size: 13px;
+    font-size: 10px;
   }
 
   .tags {
@@ -1118,8 +1403,9 @@ a {
 
   .tag {
     margin-top: 3px;
-    padding: 3px 5px;
-    border-radius: 6px;
+    padding: 4px 5px;
+    border-left-width: 2px;
+    border-radius: 2px;
     font-size: 9.5px;
     line-height: 1.35;
   }
@@ -1135,12 +1421,14 @@ a {
   }
 
   .add-link {
-    padding: 3px 5px;
-    font-size: 9.5px;
+    width: 22px;
+    height: 22px;
+    padding: 0;
   }
 
-  .add-link span {
-    font-size: 11px;
+  .add-link .add-icon {
+    width: 12px;
+    height: 12px;
   }
 
   .event-list {
@@ -1170,7 +1458,7 @@ a {
   }
 
   .calendar-section {
-    padding: 5px 5px 5px;
+    padding: 5px 0;
   }
 
   .cal-toolbar {
@@ -1178,9 +1466,9 @@ a {
   }
 
   .nav-btn {
-    -webkit-flex-basis: 22px;
-    flex-basis: 22px;
-    width: 22px;
+    -webkit-flex-basis: 20px;
+    flex-basis: 20px;
+    width: 20px;
     height: 22px;
   }
 
@@ -1191,38 +1479,41 @@ a {
   }
 
   .month-title {
-    margin: 0 4px;
-    font-size: 14px;
+    margin: 0 2px;
+    font-size: 12.5px;
   }
 
-  .btn-small {
+  .cal-toolbar .btn-small {
     height: 23px;
-    padding: 0 6px;
-    border-radius: 6px;
-    font-size: 10px;
+    padding: 0 4px;
+    border-radius: 2px;
+    font-size: 9px;
     line-height: 21px;
   }
 
+  .cal-toolbar .btn-icon {
+    width: 23px;
+    padding: 0;
+  }
+
+  .cal-toolbar .btn-icon svg {
+    width: 13px;
+    height: 13px;
+  }
+
   .legend {
-    margin: 3px 1px 4px;
-    font-size: 8px;
+    margin-right: 3px;
   }
 
   .legend-item {
-    margin-right: 5px;
+    width: 24px;
+    height: 24px;
+    margin-right: 1px;
   }
 
-  .swatch {
-    width: 8px;
-    height: 8px;
-    margin-right: 2px;
-  }
-
-  .swatch-lunar,
-  .swatch-event {
-    width: 6px;
-    height: 6px;
-    margin-right: 3px;
+  .legend-icon {
+    width: 15px;
+    height: 15px;
   }
 
   .cal th {
@@ -1267,6 +1558,51 @@ a {
     font-size: 8px;
   }
 
+  .cal-toolbar .btn {
+    margin-left: 2px;
+  }
+
+  .main-card.is-year-view .year-wrap {
+    padding: 7px 2px 2px;
+  }
+
+  .mini-month {
+    width: 50%;
+    padding: 0 6px 14px;
+  }
+
+  .mini-month-inner {
+    padding: 9px 0 0;
+  }
+
+  .mini-month-head {
+    margin-bottom: 4px;
+    padding: 0;
+    font-size: 13px;
+  }
+
+  .mini-cal th {
+    height: 10px;
+    font-size: 7px;
+    line-height: 10px;
+  }
+
+  .mini-cal td {
+    height: 19px;
+    font-size: 9.5px;
+    line-height: 19px;
+  }
+
+  .mini-dot {
+    width: 2px;
+    height: 2px;
+    margin: 0 0.5px;
+  }
+
+  .mini-dots {
+    bottom: 2px;
+  }
+
   .modal-backdrop {
     padding: 10px 12px 24px;
   }
@@ -1292,4 +1628,457 @@ a {
   .modal {
     margin-top: 10px;
   }
+}
+
+/* ------------------------------------------------------------------
+ * Wabi-Sabi / MUJI refinement — visual only. No layout or size
+ * properties here, so the responsive rules above keep full control
+ * of dimensions at every width. Everything is flat: hairlines
+ * instead of boxes, ink instead of colour, paper instead of white.
+ * ---------------------------------------------------------------- */
+
+body {
+  background: #f3f0e9;
+}
+
+/* Primary action is ink on paper, not a coloured pill. */
+.btn-primary {
+  background: #33302b;
+  border-color: #33302b;
+  color: #fdfcf9;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+}
+
+.btn-primary:active {
+  background: #55524a;
+  border-color: #55524a;
+}
+
+.btn-ghost {
+  background: transparent;
+  border-color: #cfc9ba;
+  color: #57534b;
+  font-weight: 500;
+}
+
+.btn-ghost:active {
+  background: #eae6db;
+}
+
+.btn-danger {
+  color: #8f5540;
+  font-weight: 500;
+}
+
+/* Bare chevrons: no circled buttons. */
+.nav-btn {
+  border-color: transparent;
+  background: transparent;
+}
+
+.nav-btn:active {
+  background: transparent;
+}
+
+.chev {
+  border-left-color: #57534b;
+  border-bottom-color: #57534b;
+}
+
+/* Hairline dividers only; no boxed calendar. */
+.cal-wrap {
+  background: transparent;
+}
+
+.cal th {
+  background: transparent;
+  color: #a39d8f;
+  font-weight: 500;
+}
+
+/* Holiday washes: clear warm tints, still paper-like. */
+.day.is-school {
+  background: #fbe9bf;
+}
+
+.day.is-public {
+  background: #f9dcd1;
+}
+
+.day.is-outside {
+  background: #f8f6f1;
+}
+
+/* Selected day: one thin ink rule, not a thick outline. */
+.day.is-selected {
+  -webkit-box-shadow: inset 0 0 0 1px #33302b;
+  box-shadow: inset 0 0 0 1px #33302b;
+}
+
+.day:focus {
+  -webkit-box-shadow: inset 0 0 0 1px #33302b;
+  box-shadow: inset 0 0 0 1px #33302b;
+}
+
+.day.is-selected .num {
+  color: #33302b;
+}
+
+/* Today: clay number inside a hairline ring, no filled disc. */
+.day.is-today .num {
+  background: transparent;
+  -webkit-box-shadow: inset 0 0 0 1px #9c5a46;
+  box-shadow: inset 0 0 0 1px #9c5a46;
+  color: #9c5a46;
+}
+
+.day.is-school .num {
+  color: #7a5510;
+  font-weight: 500;
+}
+
+.day.is-public .num {
+  color: #a33a23;
+  font-weight: 600;
+}
+
+.day-head .num {
+  font-weight: 500;
+}
+
+.holiday-label {
+  color: #a33a23;
+  font-weight: 600;
+}
+
+.lunar {
+  color: #a39d8f;
+}
+
+.lunar.is-festival-label {
+  color: #7a5f86;
+  font-weight: 600;
+}
+
+.event-dot,
+.mini-dot-event {
+  background: #8a957f;
+}
+
+.mini-dot-festival {
+  background: #7a5f86;
+}
+
+/* Selected day: large system sans numeral, quiet ink labels. */
+.selected-num {
+  color: #33302b;
+  font-family: inherit;
+  font-weight: 500;
+}
+
+.selected-weekday {
+  color: #9c5a46;
+  font-weight: 500;
+}
+
+.selected-monthyear {
+  color: #33302b;
+  font-weight: 600;
+}
+
+.eyebrow {
+  color: #9c5a46;
+  font-weight: 500;
+}
+
+.lunar-cn {
+  font-family: inherit;
+  font-weight: 500;
+}
+
+.lunar-detail {
+  color: #97917f;
+}
+
+/* Events: a plain list divided by hairlines, no cards. */
+.event-row {
+  background: transparent;
+  border: 0;
+  border-bottom: 1px solid #e4ded2;
+  border-radius: 0;
+}
+
+.event-row:active {
+  background: #f3f0e9;
+}
+
+.event-row:last-child {
+  border-bottom: 0;
+}
+
+.event-row-title {
+  font-weight: 500;
+}
+
+.event-list .empty {
+  background: transparent;
+  border: 0;
+  color: #a39d8f;
+  font-style: italic;
+}
+
+.section-title {
+  color: #97917f;
+  font-weight: 500;
+}
+
+/* Add stays a quiet text action. */
+.link-btn {
+  color: #9c5a46;
+  font-weight: 500;
+}
+
+.add-link {
+  background: transparent;
+  border-color: #cfc9ba;
+  color: #57534b;
+}
+
+.add-link:active {
+  background: #eae6db;
+}
+
+/* Month title in ink; year recedes. */
+.month-title {
+  font-weight: 500;
+}
+
+.month-title .year {
+  color: #a39d8f;
+  font-weight: 400;
+}
+
+.mini-month-head {
+  font-weight: 500;
+}
+
+.mini-day.is-school {
+  background: #fbe9bf;
+  color: #7a5510;
+}
+
+.mini-day.is-public {
+  background: #f9dcd1;
+  color: #a33a23;
+  font-weight: 600;
+}
+
+.mini-day.is-today {
+  background: transparent;
+  -webkit-box-shadow: inset 0 0 0 1px #9c5a46;
+  box-shadow: inset 0 0 0 1px #9c5a46;
+  color: #9c5a46;
+  font-weight: 500;
+}
+
+/* Modal: flat paper sheet, hairline border, square corners. */
+.modal {
+  background: #fdfcf9;
+  border-color: #c9c3b4;
+  -webkit-box-shadow: none;
+  box-shadow: none;
+}
+
+.modal-head h2 {
+  font-weight: 500;
+}
+
+.field-input {
+  background: #fdfcf9;
+  border-color: #c4bda9;
+  border-radius: 2px;
+}
+
+.field-input:focus {
+  border-color: #33302b;
+  -webkit-box-shadow: none;
+  box-shadow: none;
+}
+
+.field-label {
+  color: #97917f;
+  font-weight: 500;
+}
+
+.update-banner {
+  background: #33302b;
+  border-radius: 2px;
+}
+
+.update-btn {
+  background: transparent;
+  border: 1px solid #a39d8f;
+  border-radius: 2px;
+  color: #fdfcf9;
+  font-weight: 500;
+}
+
+.noscript {
+  background: #f4ede8;
+  border-color: #ded0c4;
+  color: #8f5540;
+}
+
+@media (hover: hover) {
+  .btn-primary:hover {
+    background: #55524a;
+    border-color: #55524a;
+  }
+
+  .btn-ghost:hover {
+    background: #f3f0e9;
+  }
+
+  .nav-btn:hover {
+    background: transparent;
+  }
+
+  .nav-btn:hover .chev {
+    border-left-color: #33302b;
+    border-bottom-color: #33302b;
+  }
+
+  .day:hover {
+    background: #f3f0e9;
+  }
+
+  .day.is-public:hover {
+    background: #f9dcd1;
+  }
+
+  .day.is-school:hover {
+    background: #fbe9bf;
+  }
+
+  .day.is-outside:hover {
+    background: #f8f6f1;
+  }
+
+  .event-row:hover {
+    background: transparent;
+  }
+
+  .mini-month:hover .mini-month-inner {
+    border-top-color: #33302b;
+  }
+
+  .mini-month-head:hover {
+    color: #33302b;
+  }
+
+  .legend-item:hover {
+    opacity: 1;
+  }
+
+  .legend-public.is-active:hover {
+    background: #f3cdbf;
+  }
+
+  .legend-school.is-active:hover {
+    background: #f5dfa9;
+  }
+
+  .legend-lunar.is-active:hover {
+    background: #e3d9e9;
+  }
+
+  .legend-event.is-active:hover {
+    background: #dbe4d4;
+  }
+}
+
+/* ------------------------------------------------------------------
+ * Interactive legend: clicked categories stay vivid, unclicked fade
+ * ---------------------------------------------------------------- */
+
+.legend-item:focus {
+  -webkit-box-shadow: 0 0 0 2px rgba(51, 48, 43, 0.35);
+  box-shadow: 0 0 0 2px rgba(51, 48, 43, 0.35);
+}
+
+.legend-item:active {
+  -webkit-transform: scale(0.94);
+  transform: scale(0.94);
+}
+
+.main-card.is-quiet-public .tag-public,
+.main-card.is-quiet-lunar .tag-festival {
+  background: #f4f0e7;
+  border-left-color: #cfc9ba;
+  color: #77746c;
+}
+
+.main-card.is-quiet-public .holiday-label {
+  color: #8a7468;
+  font-weight: 500;
+}
+
+.main-card.is-quiet-lunar .lunar.is-festival-label {
+  color: #a39d8f;
+  font-weight: 500;
+}
+
+.main-card.is-quiet-lunar .mini-dot-festival {
+  background: #c9c3b4;
+}
+
+.main-card.is-quiet-event .event-dot,
+.main-card.is-quiet-event .mini-dot-event,
+.main-card.is-quiet-event .event-row-dot {
+  background: #c9c3b4;
+}
+
+.main-card.is-quiet-school .day.is-school:not(.is-public) {
+  background: #faf5e9;
+}
+
+.main-card.is-quiet-public .day.is-public:not(.is-school) {
+  background: #f9f1ec;
+}
+
+.main-card.is-quiet-school.is-quiet-public .day.is-school.is-public {
+  background: #f9f2ea;
+}
+
+.main-card.is-quiet-school .day.is-school:not(.is-public) .num {
+  color: #77746c;
+  font-weight: 500;
+}
+
+.main-card.is-quiet-public .day.is-public:not(.is-school) .num {
+  color: #8a7468;
+  font-weight: 500;
+}
+
+.main-card.is-quiet-school.is-quiet-public .day.is-school.is-public .num {
+  color: #8a7468;
+  font-weight: 500;
+}
+
+.main-card.is-quiet-school .mini-day.is-school:not(.is-public) {
+  background: #faf5e9;
+  color: #77746c;
+}
+
+.main-card.is-quiet-public .mini-day.is-public:not(.is-school) {
+  background: #f9f1ec;
+  color: #8a7468;
+  font-weight: 500;
+}
+
+.main-card.is-quiet-school.is-quiet-public .mini-day.is-school.is-public {
+  background: #f9f2ea;
+  color: #8a7468;
+  font-weight: 500;
 }
